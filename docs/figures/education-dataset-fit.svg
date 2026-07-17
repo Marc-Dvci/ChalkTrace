@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="title desc">
+<title id="title">Education dataset task-fit and release-readiness matrix</title>
+<desc id="desc">ASSISTments and EdNet are learner event datasets. Eedi contains misconception-labeled questions. Every mirror is blocked from submission use because its Kaggle metadata reports an unknown license.</desc>
+<style>
+  .bg { fill: #f8f4ea; } .title { font: 700 24px system-ui; fill: #18231f; }
+  .subtitle, .note { font: 13px system-ui; fill: #52605a; } .header { font: 700 12px system-ui; fill: #52605a; }
+  .row { fill: #ffffff; stroke: #dce4df; } .dataset { font: 700 14px system-ui; fill: #18231f; }
+  .cell { font: 13px system-ui; fill: #27342e; } .blocked { font: 700 13px system-ui; fill: #a33d31; }
+</style>
+<rect width="960" height="450" class="bg" rx="14"/>
+<text x="24" y="40" class="title">Dataset fit is task-specific</text>
+<text x="24" y="66" class="subtitle">Aggregate audit only; raw data is excluded from Git and container builds</text>
+<text x="34" y="112" class="header">DATASET</text><text x="180" y="112" class="header">MEASURED SCALE</text>
+<text x="470" y="112" class="header">LEARNER MODEL</text><text x="650" y="112" class="header">GEMMA QLORA</text>
+<text x="842" y="112" class="header">LICENSE</text>
+<rect x="20" y="130" width="920" height="64" class="row" rx="8"/><text x="34" y="162" class="dataset">ASSISTments</text><text x="180" y="162" class="cell">525,534 events / 4,217 learners</text><text x="470" y="162" class="cell">Good candidate</text><text x="650" y="162" class="cell">Not instruction text</text><text x="842" y="162" class="blocked">Blocked</text><rect x="20" y="204" width="920" height="64" class="row" rx="8"/><text x="34" y="236" class="dataset">Eedi</text><text x="180" y="236" class="cell">12,473 questions / 19,799 labels</text><text x="470" y="236" class="cell">No learner sequence</text><text x="650" y="236" class="cell">Plausible after formatting</text><text x="842" y="236" class="blocked">Blocked</text><rect x="20" y="278" width="920" height="64" class="row" rx="8"/><text x="34" y="310" class="dataset">EdNet KT1</text><text x="180" y="310" class="cell">784,309 user files / 3.07 GB</text><text x="470" y="310" class="cell">Needs contents adapter</text><text x="650" y="310" class="cell">Not instruction text</text><text x="842" y="310" class="blocked">Blocked</text>
+<text x="24" y="410" class="note">Decision: do not train for this submission until authoritative rights and provenance are documented.</text>
+<text x="24" y="430" class="note">Source: reports/release/education-dataset-audit.json</text>
+</svg>

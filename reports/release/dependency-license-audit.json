@@ -1,0 +1,1644 @@
+{
+  "counts": {
+    "exceptions": 0,
+    "npm": 165,
+    "python": 51
+  },
+  "exceptions": [],
+  "lock_hashes": {
+    "apps/web/package-lock.json": "sha256:61f1fe5741a9a4b0daae68de723ba4bbc82f4a6359ea6daba2d9161890744567",
+    "requirements.lock": "sha256:ed81e2b79bc91c4dae87ad9c148008b6ef2a8a4b17c0376b5e6342107cb85528"
+  },
+  "npm": [
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@adobe/css-tools",
+      "status": "accepted",
+      "version": "4.5.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@asamuzakjp/css-color",
+      "status": "accepted",
+      "version": "5.1.11"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@asamuzakjp/dom-selector",
+      "status": "accepted",
+      "version": "7.1.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@asamuzakjp/generational-cache",
+      "status": "accepted",
+      "version": "1.0.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@asamuzakjp/nwsapi",
+      "status": "accepted",
+      "version": "2.3.9"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@babel/code-frame",
+      "status": "accepted",
+      "version": "7.29.7"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@babel/helper-validator-identifier",
+      "status": "accepted",
+      "version": "7.29.7"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@babel/runtime",
+      "status": "accepted",
+      "version": "7.29.7"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@bramus/specificity",
+      "status": "accepted",
+      "version": "2.4.2"
+    },
+    {
+      "development_only": true,
+      "license": "MIT-0",
+      "name": "@csstools/color-helpers",
+      "status": "accepted",
+      "version": "6.1.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@csstools/css-calc",
+      "status": "accepted",
+      "version": "3.2.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@csstools/css-color-parser",
+      "status": "accepted",
+      "version": "4.1.9"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@csstools/css-parser-algorithms",
+      "status": "accepted",
+      "version": "4.0.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT-0",
+      "name": "@csstools/css-syntax-patches-for-csstree",
+      "status": "accepted",
+      "version": "1.1.6"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@csstools/css-tokenizer",
+      "status": "accepted",
+      "version": "4.0.0"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@emnapi/core",
+      "status": "accepted",
+      "version": "1.11.1"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@emnapi/runtime",
+      "status": "accepted",
+      "version": "1.11.1"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@emnapi/wasi-threads",
+      "status": "accepted",
+      "version": "1.2.2"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@exodus/bytes",
+      "status": "accepted",
+      "version": "1.15.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@jridgewell/sourcemap-codec",
+      "status": "accepted",
+      "version": "1.5.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@napi-rs/wasm-runtime",
+      "status": "accepted",
+      "version": "1.1.6"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@oxc-project/types",
+      "status": "accepted",
+      "version": "0.139.0"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-android-arm64",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-darwin-arm64",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-darwin-x64",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-freebsd-x64",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-linux-arm-gnueabihf",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-linux-arm64-gnu",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-linux-arm64-musl",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-linux-ppc64-gnu",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-linux-s390x-gnu",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-linux-x64-musl",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-openharmony-arm64",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-wasm32-wasi",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-win32-arm64-msvc",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/binding-win32-x64-msvc",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@rolldown/pluginutils",
+      "status": "accepted",
+      "version": "1.0.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@standard-schema/spec",
+      "status": "accepted",
+      "version": "1.1.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@testing-library/dom",
+      "status": "accepted",
+      "version": "10.4.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@testing-library/jest-dom",
+      "status": "accepted",
+      "version": "6.9.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@testing-library/jest-dom/node_modules/dom-accessibility-api",
+      "status": "accepted",
+      "version": "0.6.3"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@testing-library/react",
+      "status": "accepted",
+      "version": "16.3.2"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@testing-library/user-event",
+      "status": "accepted",
+      "version": "14.6.1"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@tybys/wasm-util",
+      "status": "accepted",
+      "version": "0.10.3"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@types/aria-query",
+      "status": "accepted",
+      "version": "5.0.4"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@types/chai",
+      "status": "accepted",
+      "version": "5.2.3"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@types/deep-eql",
+      "status": "accepted",
+      "version": "4.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@types/estree",
+      "status": "accepted",
+      "version": "1.0.9"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@types/react",
+      "status": "accepted",
+      "version": "19.2.17"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@types/react-dom",
+      "status": "accepted",
+      "version": "19.2.3"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-aix-ppc64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-darwin-arm64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-darwin-x64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-freebsd-arm64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-freebsd-x64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-linux-arm",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-linux-arm64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-linux-loong64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-linux-mips64el",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-linux-ppc64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-linux-riscv64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-linux-s390x",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-linux-x64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-netbsd-arm64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-netbsd-x64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-openbsd-arm64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-openbsd-x64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-sunos-x64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-win32-arm64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "@typescript/typescript-win32-x64",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "@vitejs/plugin-react",
+      "status": "accepted",
+      "version": "6.0.3"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@vitest/expect",
+      "status": "accepted",
+      "version": "4.1.10"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@vitest/mocker",
+      "status": "accepted",
+      "version": "4.1.10"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@vitest/pretty-format",
+      "status": "accepted",
+      "version": "4.1.10"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@vitest/runner",
+      "status": "accepted",
+      "version": "4.1.10"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@vitest/snapshot",
+      "status": "accepted",
+      "version": "4.1.10"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@vitest/spy",
+      "status": "accepted",
+      "version": "4.1.10"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "@vitest/utils",
+      "status": "accepted",
+      "version": "4.1.10"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "ansi-regex",
+      "status": "accepted",
+      "version": "5.0.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "ansi-styles",
+      "status": "accepted",
+      "version": "5.2.0"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "aria-query",
+      "status": "accepted",
+      "version": "5.3.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "assertion-error",
+      "status": "accepted",
+      "version": "2.0.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "bidi-js",
+      "status": "accepted",
+      "version": "1.0.3"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "chai",
+      "status": "accepted",
+      "version": "6.2.2"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "convert-source-map",
+      "status": "accepted",
+      "version": "2.0.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "css-tree",
+      "status": "accepted",
+      "version": "3.2.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "css.escape",
+      "status": "accepted",
+      "version": "1.5.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "csstype",
+      "status": "accepted",
+      "version": "3.2.3"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "data-urls",
+      "status": "accepted",
+      "version": "7.0.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "decimal.js",
+      "status": "accepted",
+      "version": "10.6.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "dequal",
+      "status": "accepted",
+      "version": "2.0.3"
+    },
+    {
+      "development_only": false,
+      "license": "Apache-2.0",
+      "name": "detect-libc",
+      "status": "accepted",
+      "version": "2.1.2"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "dom-accessibility-api",
+      "status": "accepted",
+      "version": "0.5.16"
+    },
+    {
+      "development_only": true,
+      "license": "BSD-2-Clause",
+      "name": "entities",
+      "status": "accepted",
+      "version": "8.0.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "es-module-lexer",
+      "status": "accepted",
+      "version": "2.3.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "estree-walker",
+      "status": "accepted",
+      "version": "3.0.3"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "expect-type",
+      "status": "accepted",
+      "version": "1.4.0"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "fdir",
+      "status": "accepted",
+      "version": "6.5.0"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "fsevents",
+      "status": "accepted",
+      "version": "2.3.3"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "html-encoding-sniffer",
+      "status": "accepted",
+      "version": "6.0.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "indent-string",
+      "status": "accepted",
+      "version": "4.0.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "is-potential-custom-element-name",
+      "status": "accepted",
+      "version": "1.0.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "js-tokens",
+      "status": "accepted",
+      "version": "4.0.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "jsdom",
+      "status": "accepted",
+      "version": "29.1.1"
+    },
+    {
+      "development_only": false,
+      "license": "MPL-2.0",
+      "name": "lightningcss",
+      "status": "accepted",
+      "version": "1.32.0"
+    },
+    {
+      "development_only": false,
+      "license": "MPL-2.0",
+      "name": "lightningcss-android-arm64",
+      "status": "accepted",
+      "version": "1.32.0"
+    },
+    {
+      "development_only": false,
+      "license": "MPL-2.0",
+      "name": "lightningcss-darwin-arm64",
+      "status": "accepted",
+      "version": "1.32.0"
+    },
+    {
+      "development_only": false,
+      "license": "MPL-2.0",
+      "name": "lightningcss-darwin-x64",
+      "status": "accepted",
+      "version": "1.32.0"
+    },
+    {
+      "development_only": false,
+      "license": "MPL-2.0",
+      "name": "lightningcss-freebsd-x64",
+      "status": "accepted",
+      "version": "1.32.0"
+    },
+    {
+      "development_only": false,
+      "license": "MPL-2.0",
+      "name": "lightningcss-linux-arm-gnueabihf",
+      "status": "accepted",
+      "version": "1.32.0"
+    },
+    {
+      "development_only": false,
+      "license": "MPL-2.0",
+      "name": "lightningcss-linux-arm64-gnu",
+      "status": "accepted",
+      "version": "1.32.0"
+    },
+    {
+      "development_only": false,
+      "license": "MPL-2.0",
+      "name": "lightningcss-linux-arm64-musl",
+      "status": "accepted",
+      "version": "1.32.0"
+    },
+    {
+      "development_only": false,
+      "license": "MPL-2.0",
+      "name": "lightningcss-linux-x64-gnu",
+      "status": "accepted",
+      "version": "1.32.0"
+    },
+    {
+      "development_only": false,
+      "license": "MPL-2.0",
+      "name": "lightningcss-linux-x64-musl",
+      "status": "accepted",
+      "version": "1.32.0"
+    },
+    {
+      "development_only": false,
+      "license": "MPL-2.0",
+      "name": "lightningcss-win32-arm64-msvc",
+      "status": "accepted",
+      "version": "1.32.0"
+    },
+    {
+      "development_only": false,
+      "license": "MPL-2.0",
+      "name": "lightningcss-win32-x64-msvc",
+      "status": "accepted",
+      "version": "1.32.0"
+    },
+    {
+      "development_only": true,
+      "license": "BlueOak-1.0.0",
+      "name": "lru-cache",
+      "status": "accepted",
+      "version": "11.5.2"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "lz-string",
+      "status": "accepted",
+      "version": "1.5.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "magic-string",
+      "status": "accepted",
+      "version": "0.30.21"
+    },
+    {
+      "development_only": true,
+      "license": "CC0-1.0",
+      "name": "mdn-data",
+      "status": "accepted",
+      "version": "2.27.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "min-indent",
+      "status": "accepted",
+      "version": "1.0.1"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "nanoid",
+      "status": "accepted",
+      "version": "3.3.16"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "obug",
+      "status": "accepted",
+      "version": "2.1.3"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "parse5",
+      "status": "accepted",
+      "version": "8.0.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "pathe",
+      "status": "accepted",
+      "version": "2.0.3"
+    },
+    {
+      "development_only": false,
+      "license": "ISC",
+      "name": "picocolors",
+      "status": "accepted",
+      "version": "1.1.1"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "picomatch",
+      "status": "accepted",
+      "version": "4.0.5"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "postcss",
+      "status": "accepted",
+      "version": "8.5.19"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "pretty-format",
+      "status": "accepted",
+      "version": "27.5.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "punycode",
+      "status": "accepted",
+      "version": "2.3.1"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "react",
+      "status": "accepted",
+      "version": "19.2.7"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "react-dom",
+      "status": "accepted",
+      "version": "19.2.7"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "react-is",
+      "status": "accepted",
+      "version": "17.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "redent",
+      "status": "accepted",
+      "version": "3.0.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "require-from-string",
+      "status": "accepted",
+      "version": "2.0.2"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "rolldown",
+      "status": "accepted",
+      "version": "1.1.5"
+    },
+    {
+      "development_only": true,
+      "license": "ISC",
+      "name": "saxes",
+      "status": "accepted",
+      "version": "6.0.0"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "scheduler",
+      "status": "accepted",
+      "version": "0.27.0"
+    },
+    {
+      "development_only": true,
+      "license": "ISC",
+      "name": "siginfo",
+      "status": "accepted",
+      "version": "2.0.0"
+    },
+    {
+      "development_only": false,
+      "license": "BSD-3-Clause",
+      "name": "source-map-js",
+      "status": "accepted",
+      "version": "1.2.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "stackback",
+      "status": "accepted",
+      "version": "0.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "std-env",
+      "status": "accepted",
+      "version": "4.2.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "strip-indent",
+      "status": "accepted",
+      "version": "3.0.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "symbol-tree",
+      "status": "accepted",
+      "version": "3.2.4"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "tinybench",
+      "status": "accepted",
+      "version": "2.9.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "tinyexec",
+      "status": "accepted",
+      "version": "1.2.4"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "tinyglobby",
+      "status": "accepted",
+      "version": "0.2.17"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "tinyrainbow",
+      "status": "accepted",
+      "version": "3.1.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "tldts",
+      "status": "accepted",
+      "version": "7.4.8"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "tldts-core",
+      "status": "accepted",
+      "version": "7.4.8"
+    },
+    {
+      "development_only": true,
+      "license": "BSD-3-Clause",
+      "name": "tough-cookie",
+      "status": "accepted",
+      "version": "6.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "tr46",
+      "status": "accepted",
+      "version": "6.0.0"
+    },
+    {
+      "development_only": false,
+      "license": "0BSD",
+      "name": "tslib",
+      "status": "accepted",
+      "version": "2.8.1"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "typescript",
+      "status": "accepted",
+      "version": "7.0.2"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "undici",
+      "status": "accepted",
+      "version": "7.28.0"
+    },
+    {
+      "development_only": false,
+      "license": "MIT",
+      "name": "vite",
+      "status": "accepted",
+      "version": "8.1.4"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "vitest",
+      "status": "accepted",
+      "version": "4.1.10"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "w3c-xmlserializer",
+      "status": "accepted",
+      "version": "5.0.0"
+    },
+    {
+      "development_only": true,
+      "license": "BSD-2-Clause",
+      "name": "webidl-conversions",
+      "status": "accepted",
+      "version": "8.0.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "whatwg-mimetype",
+      "status": "accepted",
+      "version": "5.0.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "whatwg-url",
+      "status": "accepted",
+      "version": "16.0.1"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "why-is-node-running",
+      "status": "accepted",
+      "version": "2.3.0"
+    },
+    {
+      "development_only": true,
+      "license": "Apache-2.0",
+      "name": "xml-name-validator",
+      "status": "accepted",
+      "version": "5.0.0"
+    },
+    {
+      "development_only": true,
+      "license": "MIT",
+      "name": "xmlchars",
+      "status": "accepted",
+      "version": "2.2.0"
+    }
+  ],
+  "policy": {
+    "blocked_fragments": [
+      "AGPL",
+      "BUSL",
+      "SSPL",
+      "NONCOMMERCIAL",
+      "UNLICENSED"
+    ],
+    "gpl_family": "manual_review",
+    "legal_advice": false,
+    "missing_metadata": "fail_closed"
+  },
+  "python": [
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "0.0.4",
+      "name": "annotated-doc",
+      "status": "accepted",
+      "version": "0.0.4",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "OSI Approved :: MIT License",
+      "locked_version": "0.7.0",
+      "name": "annotated-types",
+      "status": "accepted",
+      "version": "0.7.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "4.14.2",
+      "name": "anyio",
+      "status": "accepted",
+      "version": "4.14.2",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "26.1.0",
+      "name": "attrs",
+      "status": "accepted",
+      "version": "26.1.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MPL-2.0",
+      "locked_version": "2026.6.17",
+      "name": "certifi",
+      "status": "accepted",
+      "version": "2026.6.17",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT-0",
+      "locked_version": "2.1.0",
+      "name": "cffi",
+      "status": "accepted",
+      "version": "2.1.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "BSD-3-Clause",
+      "locked_version": "8.4.2",
+      "name": "click",
+      "status": "accepted",
+      "version": "8.4.2",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "OSI Approved :: BSD License",
+      "locked_version": "0.4.6",
+      "name": "colorama",
+      "status": "accepted",
+      "version": "0.4.6",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "locked_version": "48.0.1",
+      "name": "cryptography",
+      "status": "accepted",
+      "version": "48.0.1",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "Apache License, Version 2.0",
+      "locked_version": "1.9.0",
+      "name": "distro",
+      "status": "accepted",
+      "version": "1.9.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "https://pypi.org/pypi/exceptiongroup/json",
+      "license": "MIT",
+      "locked_version": "1.3.1",
+      "name": "exceptiongroup",
+      "status": "accepted",
+      "version": "1.3.1",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "0.139.0",
+      "name": "fastapi",
+      "status": "accepted",
+      "version": "0.139.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "0.16.0",
+      "name": "h11",
+      "status": "accepted",
+      "version": "0.16.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "BSD-3-Clause",
+      "locked_version": "1.0.9",
+      "name": "httpcore",
+      "status": "accepted",
+      "version": "1.0.9",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "0.8.0",
+      "name": "httptools",
+      "status": "accepted",
+      "version": "0.8.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "BSD-3-Clause",
+      "locked_version": "0.28.1",
+      "name": "httpx",
+      "status": "accepted",
+      "version": "0.28.1",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "0.4.3",
+      "name": "httpx-sse",
+      "status": "accepted",
+      "version": "0.4.3",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "BSD-3-Clause",
+      "locked_version": "3.18",
+      "name": "idna",
+      "status": "accepted",
+      "version": "3.18",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "0.16.0",
+      "name": "jiter",
+      "status": "accepted",
+      "version": "0.16.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "4.26.0",
+      "name": "jsonschema",
+      "status": "accepted",
+      "version": "4.26.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "2025.9.1",
+      "name": "jsonschema-specifications",
+      "status": "accepted",
+      "version": "2025.9.1",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "OSI Approved :: MIT License",
+      "locked_version": "4.2.0",
+      "name": "markdown-it-py",
+      "status": "accepted",
+      "version": "4.2.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "1.28.1",
+      "name": "mcp",
+      "status": "accepted",
+      "version": "1.28.1",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "OSI Approved :: MIT License",
+      "locked_version": "0.1.2",
+      "name": "mdurl",
+      "status": "accepted",
+      "version": "0.1.2",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "Apache-2.0",
+      "locked_version": "1.109.1",
+      "name": "openai",
+      "status": "accepted",
+      "version": "1.109.1",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "BSD-3-Clause",
+      "locked_version": "3.0",
+      "name": "pycparser",
+      "status": "accepted",
+      "version": "3.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "2.13.4",
+      "name": "pydantic",
+      "status": "accepted",
+      "version": "2.13.4",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "2.46.4",
+      "name": "pydantic-core",
+      "status": "accepted",
+      "version": "2.46.4",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "2.14.2",
+      "name": "pydantic-settings",
+      "status": "accepted",
+      "version": "2.14.2",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "BSD-2-Clause",
+      "locked_version": "2.20.0",
+      "name": "pygments",
+      "status": "accepted",
+      "version": "2.20.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "2.13.0",
+      "name": "pyjwt",
+      "status": "accepted",
+      "version": "2.13.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "BSD-3-Clause",
+      "locked_version": "1.2.2",
+      "name": "python-dotenv",
+      "status": "accepted",
+      "version": "1.2.2",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "Apache-2.0",
+      "locked_version": "0.0.32",
+      "name": "python-multipart",
+      "status": "accepted",
+      "version": "0.0.32",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "PSF",
+      "locked_version": "312",
+      "name": "pywin32",
+      "status": "accepted",
+      "version": "312",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "6.0.3",
+      "name": "pyyaml",
+      "status": "accepted",
+      "version": "6.0.3",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "0.37.0",
+      "name": "referencing",
+      "status": "accepted",
+      "version": "0.37.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "15.0.0",
+      "name": "rich",
+      "status": "accepted",
+      "version": "15.0.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "https://pypi.org/pypi/rpds-py/0.30.0/json",
+      "license": "MIT",
+      "locked_version": "0.30.0",
+      "name": "rpds-py",
+      "status": "accepted",
+      "version": "0.30.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "2026.6.3",
+      "name": "rpds-py",
+      "status": "accepted",
+      "version": "2026.6.3",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "ISC License",
+      "locked_version": "1.5.4",
+      "name": "shellingham",
+      "status": "accepted",
+      "version": "1.5.4",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT OR Apache-2.0",
+      "locked_version": "1.3.1",
+      "name": "sniffio",
+      "status": "accepted",
+      "version": "1.3.1",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "BSD-3-Clause",
+      "locked_version": "3.4.5",
+      "name": "sse-starlette",
+      "status": "accepted",
+      "version": "3.4.5",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "BSD-3-Clause",
+      "locked_version": "1.3.1",
+      "name": "starlette",
+      "status": "accepted",
+      "version": "1.3.1",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MPL-2.0 AND MIT",
+      "locked_version": "4.68.4",
+      "name": "tqdm",
+      "status": "accepted",
+      "version": "4.68.4",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "0.26.8",
+      "name": "typer",
+      "status": "accepted",
+      "version": "0.26.8",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "PSF-2.0",
+      "locked_version": "4.16.0",
+      "name": "typing-extensions",
+      "status": "accepted",
+      "version": "4.16.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "0.4.2",
+      "name": "typing-inspection",
+      "status": "accepted",
+      "version": "0.4.2",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "BSD-3-Clause",
+      "locked_version": "0.51.0",
+      "name": "uvicorn",
+      "status": "accepted",
+      "version": "0.51.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "https://pypi.org/pypi/uvloop/json",
+      "license": "Apache-2.0 OR MIT",
+      "locked_version": "0.22.1",
+      "name": "uvloop",
+      "status": "accepted",
+      "version": "0.22.1",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "MIT",
+      "locked_version": "1.2.0",
+      "name": "watchfiles",
+      "status": "accepted",
+      "version": "1.2.0",
+      "version_matches_lock": true
+    },
+    {
+      "evidence_source": "installed-distribution-metadata",
+      "license": "BSD-3-Clause",
+      "locked_version": "16.1",
+      "name": "websockets",
+      "status": "accepted",
+      "version": "16.1",
+      "version_matches_lock": true
+    }
+  ],
+  "schema_version": "dependency-license-audit.v1",
+  "status": "pass"
+}

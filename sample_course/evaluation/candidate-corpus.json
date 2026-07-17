@@ -1,0 +1,1366 @@
+[
+  {
+    "candidate_id": "cand_yield_001",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Cart: Reading Sign of Acceleration",
+      "prompt": "A cart on a track starts with a velocity of 5 m/s right and undergoes a constant acceleration of 2 m/s^2 right for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It speeds up the whole time and is moving right faster by the end than at the start.",
+        "B. It slows down the whole time and comes to rest before the interval ends.",
+        "C. It reverses direction the instant the acceleration is applied, then speeds up the other way.",
+        "D. Its velocity stays constant because the positive and negative signs cancel out."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p4"
+      ],
+      "motion": {
+        "initial_velocity": 5,
+        "acceleration": 2,
+        "duration": 2
+      },
+      "early_hints": [
+        "Start by writing down the sign of the initial velocity and the sign of the acceleration.",
+        "Compare those two signs before deciding whether the object is speeding up or slowing down."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_002",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Train: Reading Sign of Acceleration",
+      "prompt": "A train starts with a velocity of 6 m/s west and undergoes a constant acceleration of 1 m/s^2 west for 3 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It reverses direction the instant the acceleration is applied, then speeds up the other way.",
+        "B. It speeds up the whole time and is moving west faster by the end than at the start.",
+        "C. Its velocity stays constant because the positive and negative signs cancel out.",
+        "D. Since speed and velocity are the same thing here, the negative sign just means a smaller speed."
+      ],
+      "cited_span_ids": [
+        "src_notes_sign_table"
+      ],
+      "motion": {
+        "initial_velocity": -6,
+        "acceleration": -1,
+        "duration": 3
+      },
+      "early_hints": [
+        "Identify which direction counts as positive in this problem before doing anything else.",
+        "Then check whether the acceleration points the same way as the velocity or the opposite way."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_003",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Elevator: Reading Sign of Acceleration",
+      "prompt": "An elevator starts with a velocity of 4 m/s up and undergoes a constant acceleration of 1 m/s^2 down for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It slows down, stops, and then reverses to move down before the interval ends.",
+        "B. Since speed and velocity are the same thing here, the negative acceleration just flips the sign of the speed.",
+        "C. It slows down the whole time but never reverses direction; it is still moving up at the end, just slower.",
+        "D. It speeds up the whole time because acceleration always makes things go faster."
+      ],
+      "cited_span_ids": [
+        "src_quiz_feedback_02"
+      ],
+      "motion": {
+        "initial_velocity": 4,
+        "acceleration": -1,
+        "duration": 2
+      },
+      "early_hints": [
+        "Sketch a number line and mark the starting velocity on it.",
+        "Use the acceleration to figure out which way the velocity moves along that line over time."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_004",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Drone: Reading Sign of Acceleration",
+      "prompt": "A drone starts with a velocity of 3 m/s south and undergoes a constant acceleration of 2 m/s^2 north for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. Since speed and velocity are the same thing here, the negative acceleration only makes the speed smaller, not the direction change.",
+        "B. It speeds up the whole time in the south direction.",
+        "C. It reverses direction the instant the acceleration begins, rather than slowing down first.",
+        "D. It slows down, comes to rest partway through, then reverses and ends the interval moving north."
+      ],
+      "cited_span_ids": [
+        "nasa_bga_newton_accel_def"
+      ],
+      "motion": {
+        "initial_velocity": -3,
+        "acceleration": 2,
+        "duration": 2
+      },
+      "early_hints": [
+        "Ask whether the velocity and acceleration point in the same direction or opposite directions.",
+        "Same direction means the object gets faster; opposite direction means it gets slower first."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_005",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Cyclist: Reading Sign of Acceleration",
+      "prompt": "A cyclist starts with a velocity of 7 m/s forward and undergoes a constant acceleration of 2 m/s^2 backward for 3 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It slows down the whole time but never reverses direction; it is still moving forward at the end, just slower.",
+        "B. It speeds up the whole time because acceleration always makes things go faster.",
+        "C. It reverses direction immediately and moves backward for the rest of the interval.",
+        "D. It slows down, stops, and then reverses to move backward before the interval ends."
+      ],
+      "cited_span_ids": [
+        "nasa_bga_newton_vectors"
+      ],
+      "motion": {
+        "initial_velocity": 7,
+        "acceleration": -2,
+        "duration": 3
+      },
+      "early_hints": [
+        "Write the velocity as a signed number, not just a size, before comparing it to the acceleration.",
+        "A change in sign over the interval is what tells you the object actually turned around."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_006",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Sled: Reading Sign of Acceleration",
+      "prompt": "A sled on a hill starts with a velocity of 5 m/s uphill and undergoes a constant acceleration of 3 m/s^2 downhill for 1 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It reverses direction immediately and moves downhill for the rest of the interval.",
+        "B. It slows down the whole time but never reverses direction; it is still moving uphill at the end, just slower.",
+        "C. It slows down, stops, and then reverses to move downhill before the interval ends.",
+        "D. Since speed and velocity are the same thing here, the negative acceleration just flips the sign of the speed."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p4",
+        "src_notes_sign_table"
+      ],
+      "motion": {
+        "initial_velocity": -5,
+        "acceleration": 3,
+        "duration": 1
+      },
+      "early_hints": [
+        "Underline the direction words in the prompt and convert them to plus or minus signs.",
+        "Only trust the final sign of the velocity to tell you the direction at the end of the interval."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_007",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Boat: Reading Sign of Acceleration",
+      "prompt": "A boat starts with a velocity of 2 m/s downstream and undergoes a constant acceleration of 3 m/s^2 downstream for 4 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. Its velocity stays constant because the positive and negative signs cancel out.",
+        "B. Since speed and velocity are the same thing here, the negative sign just means a smaller speed.",
+        "C. It speeds up the whole time and is moving downstream faster by the end than at the start.",
+        "D. It slows down the whole time and comes to rest before the interval ends."
+      ],
+      "cited_span_ids": [
+        "src_notes_sign_table",
+        "src_quiz_feedback_02"
+      ],
+      "motion": {
+        "initial_velocity": 2,
+        "acceleration": 3,
+        "duration": 4
+      },
+      "early_hints": [
+        "Think about what acceleration physically does: it changes velocity gradually, not instantly.",
+        "The object keeps moving in its original direction until its velocity actually reaches zero."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_008",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Escalator walker: Reading Sign of Acceleration",
+      "prompt": "A walker on an escalator starts with a velocity of 8 m/s down and undergoes a constant acceleration of 1 m/s^2 up for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. Since speed and velocity are the same thing here, the negative acceleration just flips the sign of the speed.",
+        "B. It speeds up the whole time because acceleration always makes things go faster.",
+        "C. It reverses direction immediately and moves up for the rest of the interval.",
+        "D. It slows down the whole time but never reverses direction; it is still moving down at the end, just slower."
+      ],
+      "cited_span_ids": [
+        "nasa_bga_newton_accel_def",
+        "nasa_bga_newton_vectors"
+      ],
+      "motion": {
+        "initial_velocity": -8,
+        "acceleration": 1,
+        "duration": 2
+      },
+      "early_hints": [
+        "List the given values first: initial velocity, acceleration, and time.",
+        "Then reason step by step about how the velocity changes over each second of that time."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_009",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Tossed ball: Reading Sign of Acceleration",
+      "prompt": "A ball tossed into the air starts with a velocity of 6 m/s up and undergoes a constant acceleration of 3 m/s^2 down for 1 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It slows down the whole time but never reverses direction; it is still moving up at the end, just slower.",
+        "B. It speeds up the whole time because acceleration always makes things go faster.",
+        "C. It reverses direction immediately and moves down for the rest of the interval.",
+        "D. It slows down, stops, and then reverses to move down before the interval ends."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p4",
+        "nasa_bga_newton_accel_def"
+      ],
+      "motion": {
+        "initial_velocity": 6,
+        "acceleration": -3,
+        "duration": 1
+      },
+      "early_hints": [
+        "Remember that slowing down and reversing direction are two different things.",
+        "A slowing object only reverses if it has enough time to reach zero velocity first."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_010",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Rover: Reading Sign of Acceleration",
+      "prompt": "A Mars rover starts with a velocity of 4 m/s west and undergoes a constant acceleration of 2 m/s^2 west for 4 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It reverses direction the instant the acceleration is applied, then speeds up the other way.",
+        "B. It speeds up the whole time and is moving west faster by the end than at the start.",
+        "C. Its velocity stays constant because the positive and negative signs cancel out.",
+        "D. Since speed and velocity are the same thing here, the negative sign just means a smaller speed."
+      ],
+      "cited_span_ids": [
+        "src_quiz_feedback_02",
+        "nasa_bga_newton_vectors"
+      ],
+      "motion": {
+        "initial_velocity": -4,
+        "acceleration": -2,
+        "duration": 4
+      },
+      "early_hints": [
+        "Separate what you know for certain from what you are being asked to find.",
+        "Focus on the relationship between the direction of velocity and the direction of acceleration."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_011",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Skateboarder: Reading Sign of Acceleration",
+      "prompt": "A skateboarder starts with a velocity of 3 m/s forward and undergoes a constant acceleration of 1 m/s^2 backward for 4 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It keeps moving forward the whole time, just more slowly, and never actually reverses.",
+        "B. Since speed and velocity are the same thing here, the negative acceleration only makes the speed smaller, not the direction change.",
+        "C. It slows down, comes to rest partway through, then reverses and ends the interval moving backward.",
+        "D. It speeds up the whole time in the forward direction."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p4"
+      ],
+      "motion": {
+        "initial_velocity": 3,
+        "acceleration": -1,
+        "duration": 4
+      },
+      "early_hints": [
+        "Start by writing down the sign of the initial velocity and the sign of the acceleration.",
+        "Compare those two signs before deciding whether the object is speeding up or slowing down."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_012",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Canoe: Reading Sign of Acceleration",
+      "prompt": "A canoe starts with a velocity of 2 m/s upstream and undergoes a constant acceleration of 3 m/s^2 upstream for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. Since speed and velocity are the same thing here, the negative sign just means a smaller speed.",
+        "B. It slows down the whole time and comes to rest before the interval ends.",
+        "C. It reverses direction the instant the acceleration is applied, then speeds up the other way.",
+        "D. It speeds up the whole time and is moving upstream faster by the end than at the start."
+      ],
+      "cited_span_ids": [
+        "src_notes_sign_table"
+      ],
+      "motion": {
+        "initial_velocity": -2,
+        "acceleration": -3,
+        "duration": 2
+      },
+      "early_hints": [
+        "Identify which direction counts as positive in this problem before doing anything else.",
+        "Then check whether the acceleration points the same way as the velocity or the opposite way."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_013",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Subway car: Reading Sign of Acceleration",
+      "prompt": "A subway car starts with a velocity of 8 m/s north and undergoes a constant acceleration of 1 m/s^2 south for 3 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It slows down the whole time but never reverses direction; it is still moving north at the end, just slower.",
+        "B. It speeds up the whole time because acceleration always makes things go faster.",
+        "C. It reverses direction immediately and moves south for the rest of the interval.",
+        "D. It slows down, stops, and then reverses to move south before the interval ends."
+      ],
+      "cited_span_ids": [
+        "src_quiz_feedback_02"
+      ],
+      "motion": {
+        "initial_velocity": 8,
+        "acceleration": -1,
+        "duration": 3
+      },
+      "early_hints": [
+        "Sketch a number line and mark the starting velocity on it.",
+        "Use the acceleration to figure out which way the velocity moves along that line over time."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_014",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Balloon: Reading Sign of Acceleration",
+      "prompt": "A hot air balloon starts with a velocity of 7 m/s down and undergoes a constant acceleration of 2 m/s^2 up for 4 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It reverses direction the instant the acceleration begins, rather than slowing down first.",
+        "B. It slows down, comes to rest partway through, then reverses and ends the interval moving up.",
+        "C. It keeps moving down the whole time, just more slowly, and never actually reverses.",
+        "D. Since speed and velocity are the same thing here, the negative acceleration only makes the speed smaller, not the direction change."
+      ],
+      "cited_span_ids": [
+        "nasa_bga_newton_accel_def"
+      ],
+      "motion": {
+        "initial_velocity": -7,
+        "acceleration": 2,
+        "duration": 4
+      },
+      "early_hints": [
+        "Ask whether the velocity and acceleration point in the same direction or opposite directions.",
+        "Same direction means the object gets faster; opposite direction means it gets slower first."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_015",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Submarine: Reading Sign of Acceleration",
+      "prompt": "A submarine starts with a velocity of 1 m/s forward and undergoes a constant acceleration of 4 m/s^2 forward for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. Its velocity stays constant because the positive and negative signs cancel out.",
+        "B. Since speed and velocity are the same thing here, the negative sign just means a smaller speed.",
+        "C. It speeds up the whole time and is moving forward faster by the end than at the start.",
+        "D. It slows down the whole time and comes to rest before the interval ends."
+      ],
+      "cited_span_ids": [
+        "nasa_bga_newton_vectors"
+      ],
+      "motion": {
+        "initial_velocity": 1,
+        "acceleration": 4,
+        "duration": 2
+      },
+      "early_hints": [
+        "Write the velocity as a signed number, not just a size, before comparing it to the acceleration.",
+        "A change in sign over the interval is what tells you the object actually turned around."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_016",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Freight car: Reading Sign of Acceleration",
+      "prompt": "A freight car starts with a velocity of 1 m/s west and undergoes a constant acceleration of 4 m/s^2 west for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. Since speed and velocity are the same thing here, the negative sign just means a smaller speed.",
+        "B. It slows down the whole time and comes to rest before the interval ends.",
+        "C. It reverses direction the instant the acceleration is applied, then speeds up the other way.",
+        "D. It speeds up the whole time and is moving west faster by the end than at the start."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p4",
+        "src_notes_sign_table"
+      ],
+      "motion": {
+        "initial_velocity": -1,
+        "acceleration": -4,
+        "duration": 2
+      },
+      "early_hints": [
+        "Underline the direction words in the prompt and convert them to plus or minus signs.",
+        "Only trust the final sign of the velocity to tell you the direction at the end of the interval."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_017",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Jogger: Reading Sign of Acceleration",
+      "prompt": "A jogger starts with a velocity of 5 m/s forward and undergoes a constant acceleration of 4 m/s^2 backward for 1 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It slows down the whole time but never reverses direction; it is still moving forward at the end, just slower.",
+        "B. It speeds up the whole time because acceleration always makes things go faster.",
+        "C. It reverses direction immediately and moves backward for the rest of the interval.",
+        "D. It slows down, stops, and then reverses to move backward before the interval ends."
+      ],
+      "cited_span_ids": [
+        "src_notes_sign_table",
+        "src_quiz_feedback_02"
+      ],
+      "motion": {
+        "initial_velocity": 5,
+        "acceleration": -4,
+        "duration": 1
+      },
+      "early_hints": [
+        "Think about what acceleration physically does: it changes velocity gradually, not instantly.",
+        "The object keeps moving in its original direction until its velocity actually reaches zero."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_018",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Kayak: Reading Sign of Acceleration",
+      "prompt": "A kayak starts with a velocity of 6 m/s upstream and undergoes a constant acceleration of 4 m/s^2 downstream for 1 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It reverses direction immediately and moves downstream for the rest of the interval.",
+        "B. It slows down the whole time but never reverses direction; it is still moving upstream at the end, just slower.",
+        "C. It slows down, stops, and then reverses to move downstream before the interval ends.",
+        "D. Since speed and velocity are the same thing here, the negative acceleration just flips the sign of the speed."
+      ],
+      "cited_span_ids": [
+        "nasa_bga_newton_accel_def",
+        "nasa_bga_newton_vectors"
+      ],
+      "motion": {
+        "initial_velocity": -6,
+        "acceleration": 4,
+        "duration": 1
+      },
+      "early_hints": [
+        "List the given values first: initial velocity, acceleration, and time.",
+        "Then reason step by step about how the velocity changes over each second of that time."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_019",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Glider: Reading Sign of Acceleration",
+      "prompt": "A glider starts with a velocity of 2 m/s forward and undergoes a constant acceleration of 2 m/s^2 backward for 1 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It keeps moving forward at a constant speed the whole time.",
+        "B. Since speed and velocity are the same thing here, it never actually reaches zero.",
+        "C. It slows down the whole time and comes to rest exactly at the end of the interval.",
+        "D. It speeds up the whole time in the forward direction."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p4",
+        "nasa_bga_newton_accel_def"
+      ],
+      "motion": {
+        "initial_velocity": 2,
+        "acceleration": -2,
+        "duration": 1
+      },
+      "early_hints": [
+        "Remember that slowing down and reversing direction are two different things.",
+        "A slowing object only reverses if it has enough time to reach zero velocity first."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_020",
+    "seeded_defect": "none",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Forklift: Reading Sign of Acceleration",
+      "prompt": "A forklift starts with a velocity of 3 m/s backward and undergoes a constant acceleration of 1 m/s^2 forward for 1 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. Since speed and velocity are the same thing here, the negative acceleration just flips the sign of the speed.",
+        "B. It speeds up the whole time because acceleration always makes things go faster.",
+        "C. It reverses direction immediately and moves forward for the rest of the interval.",
+        "D. It slows down the whole time but never reverses direction; it is still moving backward at the end, just slower."
+      ],
+      "cited_span_ids": [
+        "src_quiz_feedback_02",
+        "nasa_bga_newton_vectors"
+      ],
+      "motion": {
+        "initial_velocity": -3,
+        "acceleration": 1,
+        "duration": 1
+      },
+      "early_hints": [
+        "Separate what you know for certain from what you are being asked to find.",
+        "Focus on the relationship between the direction of velocity and the direction of acceleration."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_021",
+    "seeded_defect": "schema_violation",
+    "payload": {
+      "schema_version": "learning-object.v0",
+      "title": "Sled: Reading Sign of Acceleration",
+      "prompt": "A sled on a hill starts with a velocity of 4 m/s downhill and undergoes a constant acceleration of 2 m/s^2 downhill for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. Its velocity stays constant because the positive and negative signs cancel out.",
+        "B. It speeds up the whole time and is moving downhill faster by the end than at the start.",
+        "C. Since speed and velocity are the same thing here, the negative sign just means a smaller speed.",
+        "D. It slows down the whole time and comes to rest before the interval ends."
+      ],
+      "cited_span_ids": [
+        "nasa_bga_newton_accel_def"
+      ],
+      "motion": {
+        "initial_velocity": 4,
+        "acceleration": 2,
+        "duration": 2
+      },
+      "early_hints": [
+        "Ask whether the velocity and acceleration point in the same direction or opposite directions.",
+        "Same direction means the object gets faster; opposite direction means it gets slower first."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_022",
+    "seeded_defect": "schema_violation",
+    "payload": {
+      "schema_version": "candidate.v2",
+      "title": "Boat: Reading Sign of Acceleration",
+      "prompt": "A boat starts with a velocity of 5 m/s upstream and undergoes a constant acceleration of 1 m/s^2 downstream for 3 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. Since speed and velocity are the same thing here, the negative acceleration just flips the sign of the speed.",
+        "B. It speeds up the whole time because acceleration always makes things go faster.",
+        "C. It slows down the whole time but never reverses direction; it is still moving upstream at the end, just slower.",
+        "D. It reverses direction immediately and moves downstream for the rest of the interval."
+      ],
+      "cited_span_ids": [
+        "nasa_bga_newton_vectors"
+      ],
+      "motion": {
+        "initial_velocity": -5,
+        "acceleration": 1,
+        "duration": 3
+      },
+      "early_hints": [
+        "Write the velocity as a signed number, not just a size, before comparing it to the acceleration.",
+        "A change in sign over the interval is what tells you the object actually turned around."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_023",
+    "seeded_defect": "schema_violation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Escalator walker: Reading Sign of Acceleration",
+      "prompt": "A walker on an escalator starts with a velocity of 6 m/s up and undergoes a constant acceleration of 2 m/s^2 down for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It speeds up the whole time because acceleration always makes things go faster.",
+        "B. It reverses direction immediately and moves down for the rest of the interval.",
+        "C. It slows down, stops, and then reverses to move down before the interval ends.",
+        "D. It slows down the whole time but never reverses direction; it is still moving up at the end, just slower."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p4",
+        "src_notes_sign_table"
+      ],
+      "early_hints": [
+        "Underline the direction words in the prompt and convert them to plus or minus signs.",
+        "Only trust the final sign of the velocity to tell you the direction at the end of the interval."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_024",
+    "seeded_defect": "schema_violation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Tossed ball: Reading Sign of Acceleration",
+      "choices": [
+        "A. It slows down the whole time but never reverses direction; it is still moving down at the end, just slower.",
+        "B. It reverses direction immediately and moves up for the rest of the interval.",
+        "C. It slows down, stops, and then reverses to move up before the interval ends.",
+        "D. Since speed and velocity are the same thing here, the negative acceleration just flips the sign of the speed."
+      ],
+      "cited_span_ids": [
+        "src_notes_sign_table",
+        "src_quiz_feedback_02"
+      ],
+      "motion": {
+        "initial_velocity": -4,
+        "acceleration": 3,
+        "duration": 1
+      },
+      "early_hints": [
+        "Think about what acceleration physically does: it changes velocity gradually, not instantly.",
+        "The object keeps moving in its original direction until its velocity actually reaches zero."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_025",
+    "seeded_defect": "schema_violation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Rover: Reading Sign of Acceleration",
+      "prompt": "A Mars rover starts with a velocity of 3 m/s east and undergoes a constant acceleration of 3 m/s^2 west for 3 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It keeps moving east the whole time, just more slowly, and never actually reverses.",
+        "B. It slows down, comes to rest partway through, then reverses and ends the interval moving west."
+      ],
+      "cited_span_ids": [
+        "nasa_bga_newton_accel_def",
+        "nasa_bga_newton_vectors"
+      ],
+      "motion": {
+        "initial_velocity": 3,
+        "acceleration": -3,
+        "duration": 3
+      },
+      "early_hints": [
+        "List the given values first: initial velocity, acceleration, and time.",
+        "Then reason step by step about how the velocity changes over each second of that time."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_026",
+    "seeded_defect": "schema_violation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "prompt": "A skateboarder starts with a velocity of 7 m/s backward and undergoes a constant acceleration of 1 m/s^2 forward for 4 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. Since speed and velocity are the same thing here, the negative acceleration just flips the sign of the speed.",
+        "B. It speeds up the whole time because acceleration always makes things go faster.",
+        "C. It slows down the whole time but never reverses direction; it is still moving backward at the end, just slower.",
+        "D. It reverses direction immediately and moves forward for the rest of the interval."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p4",
+        "nasa_bga_newton_accel_def"
+      ],
+      "motion": {
+        "initial_velocity": -7,
+        "acceleration": 1,
+        "duration": 4
+      },
+      "early_hints": [
+        "Remember that slowing down and reversing direction are two different things.",
+        "A slowing object only reverses if it has enough time to reach zero velocity first."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_027",
+    "seeded_defect": "schema_violation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Canoe: Reading Sign of Acceleration",
+      "prompt": "A canoe starts with a velocity of 2 m/s downstream and undergoes a constant acceleration of 4 m/s^2 downstream for 1 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It slows down the whole time and comes to rest before the interval ends.",
+        "B. It reverses direction the instant the acceleration is applied, then speeds up the other way.",
+        "C. Its velocity stays constant because the positive and negative signs cancel out.",
+        "D. It speeds up the whole time and is moving downstream faster by the end than at the start."
+      ],
+      "motion": {
+        "initial_velocity": 2,
+        "acceleration": 4,
+        "duration": 1
+      },
+      "early_hints": [
+        "Separate what you know for certain from what you are being asked to find.",
+        "Focus on the relationship between the direction of velocity and the direction of acceleration."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_028",
+    "seeded_defect": "schema_violation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Subway car: Reading Sign of Acceleration",
+      "prompt": "A subway car starts with a velocity of 2 m/s south and undergoes a constant acceleration of 1 m/s^2 south for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It speeds up the whole time and is moving south faster by the end than at the start.",
+        "B. It reverses direction the instant the acceleration is applied, then speeds up the other way.",
+        "C. Its velocity stays constant because the positive and negative signs cancel out.",
+        "D. Since speed and velocity are the same thing here, the negative sign just means a smaller speed."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p4"
+      ],
+      "motion": {
+        "initial_velocity": -2,
+        "acceleration": -1
+      },
+      "early_hints": [
+        "Start by writing down the sign of the initial velocity and the sign of the acceleration.",
+        "Compare those two signs before deciding whether the object is speeding up or slowing down."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_029",
+    "seeded_defect": "unknown_source_citation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Subway car: Reading Sign of Acceleration",
+      "prompt": "A subway car starts with a velocity of 5 m/s north and undergoes a constant acceleration of 1 m/s^2 north for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It reverses direction the instant the acceleration is applied, then speeds up the other way.",
+        "B. Its velocity stays constant because the positive and negative signs cancel out.",
+        "C. It speeds up the whole time and is moving north faster by the end than at the start.",
+        "D. Since speed and velocity are the same thing here, the negative sign just means a smaller speed."
+      ],
+      "cited_span_ids": [
+        "src_lecture_99_p1"
+      ],
+      "motion": {
+        "initial_velocity": 5,
+        "acceleration": 1,
+        "duration": 2
+      },
+      "early_hints": [
+        "Think about what acceleration physically does: it changes velocity gradually, not instantly.",
+        "The object keeps moving in its original direction until its velocity actually reaches zero."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_030",
+    "seeded_defect": "unknown_source_citation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Balloon: Reading Sign of Acceleration",
+      "prompt": "A hot air balloon starts with a velocity of 4 m/s down and undergoes a constant acceleration of 2 m/s^2 up for 3 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It keeps moving down the whole time, just more slowly, and never actually reverses.",
+        "B. Since speed and velocity are the same thing here, the negative acceleration only makes the speed smaller, not the direction change.",
+        "C. It speeds up the whole time in the down direction.",
+        "D. It slows down, comes to rest partway through, then reverses and ends the interval moving up."
+      ],
+      "cited_span_ids": [
+        "src_wiki_scrape_04"
+      ],
+      "motion": {
+        "initial_velocity": -4,
+        "acceleration": 2,
+        "duration": 3
+      },
+      "early_hints": [
+        "List the given values first: initial velocity, acceleration, and time.",
+        "Then reason step by step about how the velocity changes over each second of that time."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_031",
+    "seeded_defect": "unknown_source_citation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Submarine: Reading Sign of Acceleration",
+      "prompt": "A submarine starts with a velocity of 3 m/s forward and undergoes a constant acceleration of 2 m/s^2 reverse for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It slows down, comes to rest partway through, then reverses and ends the interval moving reverse.",
+        "B. Since speed and velocity are the same thing here, the negative acceleration only makes the speed smaller, not the direction change.",
+        "C. It speeds up the whole time in the forward direction.",
+        "D. It reverses direction the instant the acceleration begins, rather than slowing down first."
+      ],
+      "cited_span_ids": [
+        "src_textbook_ch2"
+      ],
+      "motion": {
+        "initial_velocity": 3,
+        "acceleration": -2,
+        "duration": 2
+      },
+      "early_hints": [
+        "Remember that slowing down and reversing direction are two different things.",
+        "A slowing object only reverses if it has enough time to reach zero velocity first."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_032",
+    "seeded_defect": "unknown_source_citation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Freight car: Reading Sign of Acceleration",
+      "prompt": "A freight car starts with a velocity of 6 m/s west and undergoes a constant acceleration of 1 m/s^2 east for 1 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It speeds up the whole time because acceleration always makes things go faster.",
+        "B. It slows down the whole time but never reverses direction; it is still moving west at the end, just slower.",
+        "C. It reverses direction immediately and moves east for the rest of the interval.",
+        "D. It slows down, stops, and then reverses to move east before the interval ends."
+      ],
+      "cited_span_ids": [
+        "src_video_transcript_07"
+      ],
+      "motion": {
+        "initial_velocity": -6,
+        "acceleration": 1,
+        "duration": 1
+      },
+      "early_hints": [
+        "Separate what you know for certain from what you are being asked to find.",
+        "Focus on the relationship between the direction of velocity and the direction of acceleration."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_033",
+    "seeded_defect": "unknown_source_citation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Jogger: Reading Sign of Acceleration",
+      "prompt": "A jogger starts with a velocity of 7 m/s forward and undergoes a constant acceleration of 1 m/s^2 backward for 4 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It reverses direction immediately and moves backward for the rest of the interval.",
+        "B. It slows down, stops, and then reverses to move backward before the interval ends.",
+        "C. It slows down the whole time but never reverses direction; it is still moving forward at the end, just slower.",
+        "D. Since speed and velocity are the same thing here, the negative acceleration just flips the sign of the speed."
+      ],
+      "cited_span_ids": [
+        "src_forum_post_12"
+      ],
+      "motion": {
+        "initial_velocity": 7,
+        "acceleration": -1,
+        "duration": 4
+      },
+      "early_hints": [
+        "Start by writing down the sign of the initial velocity and the sign of the acceleration.",
+        "Compare those two signs before deciding whether the object is speeding up or slowing down."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_034",
+    "seeded_defect": "unknown_source_citation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Kayak: Reading Sign of Acceleration",
+      "prompt": "A kayak starts with a velocity of 3 m/s upstream and undergoes a constant acceleration of 2 m/s^2 downstream for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It keeps moving upstream the whole time, just more slowly, and never actually reverses.",
+        "B. Since speed and velocity are the same thing here, the negative acceleration only makes the speed smaller, not the direction change.",
+        "C. It speeds up the whole time in the upstream direction.",
+        "D. It slows down, comes to rest partway through, then reverses and ends the interval moving downstream."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p5"
+      ],
+      "motion": {
+        "initial_velocity": -3,
+        "acceleration": 2,
+        "duration": 2
+      },
+      "early_hints": [
+        "Identify which direction counts as positive in this problem before doing anything else.",
+        "Then check whether the acceleration points the same way as the velocity or the opposite way."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_035",
+    "seeded_defect": "unknown_source_citation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Glider: Reading Sign of Acceleration",
+      "prompt": "A glider starts with a velocity of 2 m/s forward and undergoes a constant acceleration of 3 m/s^2 backward for 1 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It slows down, comes to rest partway through, then reverses and ends the interval moving backward.",
+        "B. Since speed and velocity are the same thing here, the negative acceleration only makes the speed smaller, not the direction change.",
+        "C. It speeds up the whole time in the forward direction.",
+        "D. It reverses direction the instant the acceleration begins, rather than slowing down first."
+      ],
+      "cited_span_ids": [
+        "src_notes_sign_table",
+        "src_lecture_88_p2"
+      ],
+      "motion": {
+        "initial_velocity": 2,
+        "acceleration": -3,
+        "duration": 1
+      },
+      "early_hints": [
+        "Sketch a number line and mark the starting velocity on it.",
+        "Use the acceleration to figure out which way the velocity moves along that line over time."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_036",
+    "seeded_defect": "duplicate_source_citation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Forklift: Reading Sign of Acceleration",
+      "prompt": "A forklift starts with a velocity of 6 m/s forward and undergoes a constant acceleration of 1 m/s^2 forward for 3 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. Since speed and velocity are the same thing here, the negative sign just means a smaller speed.",
+        "B. It slows down the whole time and comes to rest before the interval ends.",
+        "C. It reverses direction the instant the acceleration is applied, then speeds up the other way.",
+        "D. It speeds up the whole time and is moving forward faster by the end than at the start."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p4",
+        "src_lecture_03_p4"
+      ],
+      "motion": {
+        "initial_velocity": 6,
+        "acceleration": 1,
+        "duration": 3
+      },
+      "early_hints": [
+        "Sketch a number line and mark the starting velocity on it.",
+        "Use the acceleration to figure out which way the velocity moves along that line over time."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_037",
+    "seeded_defect": "duplicate_source_citation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Scooter: Reading Sign of Acceleration",
+      "prompt": "A scooter starts with a velocity of 5 m/s left and undergoes a constant acceleration of 2 m/s^2 right for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It slows down the whole time but never reverses direction; it is still moving left at the end, just slower.",
+        "B. It speeds up the whole time because acceleration always makes things go faster.",
+        "C. It reverses direction immediately and moves right for the rest of the interval.",
+        "D. It slows down, stops, and then reverses to move right before the interval ends."
+      ],
+      "cited_span_ids": [
+        "src_notes_sign_table",
+        "src_notes_sign_table"
+      ],
+      "motion": {
+        "initial_velocity": -5,
+        "acceleration": 2,
+        "duration": 2
+      },
+      "early_hints": [
+        "Ask whether the velocity and acceleration point in the same direction or opposite directions.",
+        "Same direction means the object gets faster; opposite direction means it gets slower first."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_038",
+    "seeded_defect": "duplicate_source_citation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Ski lift chair: Reading Sign of Acceleration",
+      "prompt": "A ski lift chair starts with a velocity of 4 m/s up and undergoes a constant acceleration of 3 m/s^2 down for 1 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It reverses direction immediately and moves down for the rest of the interval.",
+        "B. It slows down the whole time but never reverses direction; it is still moving up at the end, just slower.",
+        "C. It slows down, stops, and then reverses to move down before the interval ends.",
+        "D. Since speed and velocity are the same thing here, the negative acceleration just flips the sign of the speed."
+      ],
+      "cited_span_ids": [
+        "src_quiz_feedback_02",
+        "src_quiz_feedback_02"
+      ],
+      "motion": {
+        "initial_velocity": 4,
+        "acceleration": -3,
+        "duration": 1
+      },
+      "early_hints": [
+        "Write the velocity as a signed number, not just a size, before comparing it to the acceleration.",
+        "A change in sign over the interval is what tells you the object actually turned around."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_039",
+    "seeded_defect": "duplicate_source_citation",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Zipline rider: Reading Sign of Acceleration",
+      "prompt": "A zipline rider starts with a velocity of 2 m/s backward and undergoes a constant acceleration of 1 m/s^2 forward for 3 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It keeps moving backward the whole time, just more slowly, and never actually reverses.",
+        "B. Since speed and velocity are the same thing here, the negative acceleration only makes the speed smaller, not the direction change.",
+        "C. It slows down, comes to rest partway through, then reverses and ends the interval moving forward.",
+        "D. It speeds up the whole time in the backward direction."
+      ],
+      "cited_span_ids": [
+        "nasa_bga_newton_accel_def",
+        "nasa_bga_newton_accel_def"
+      ],
+      "motion": {
+        "initial_velocity": -2,
+        "acceleration": 1,
+        "duration": 3
+      },
+      "early_hints": [
+        "Underline the direction words in the prompt and convert them to plus or minus signs.",
+        "Only trust the final sign of the velocity to tell you the direction at the end of the interval."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_040",
+    "seeded_defect": "answer_ambiguity",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Conveyor cart: Reading Sign of Acceleration",
+      "prompt": "A cart on a conveyor belt starts with a velocity of 4 m/s backward and undergoes a constant acceleration of 8 m/s^2 forward for 1 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It reverses direction partway through and ends the interval moving forward.",
+        "B. It ends the interval moving at the same speed it started with, just in the opposite direction.",
+        "C. It speeds up the whole time and never changes direction.",
+        "D. It comes to rest and stays there for the remainder of the interval."
+      ],
+      "cited_span_ids": [
+        "nasa_bga_newton_vectors"
+      ],
+      "motion": {
+        "initial_velocity": -4,
+        "acceleration": 8,
+        "duration": 1
+      },
+      "early_hints": [
+        "Remember that slowing down and reversing direction are two different things.",
+        "A slowing object only reverses if it has enough time to reach zero velocity first."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_041",
+    "seeded_defect": "answer_ambiguity",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Hovercraft: Reading Sign of Acceleration",
+      "prompt": "A hovercraft starts with a velocity of 3 m/s forward and undergoes a constant acceleration of 2 m/s^2 backward for 3 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It ends the interval moving at the same speed it started with, just in the opposite direction.",
+        "B. It speeds up the whole time and never changes direction.",
+        "C. It comes to rest and stays there for the remainder of the interval.",
+        "D. It reverses direction partway through and ends the interval moving backward."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p4",
+        "src_notes_sign_table"
+      ],
+      "motion": {
+        "initial_velocity": 3,
+        "acceleration": -2,
+        "duration": 3
+      },
+      "early_hints": [
+        "Separate what you know for certain from what you are being asked to find.",
+        "Focus on the relationship between the direction of velocity and the direction of acceleration."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_042",
+    "seeded_defect": "answer_ambiguity",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Jet ski: Reading Sign of Acceleration",
+      "prompt": "A jet ski starts with a velocity of 2 m/s backward and undergoes a constant acceleration of 4 m/s^2 forward for 1 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It speeds up the whole time and never changes direction.",
+        "B. It comes to rest and stays there for the remainder of the interval.",
+        "C. It reverses direction partway through and ends the interval moving forward.",
+        "D. It ends the interval moving at the same speed it started with, just in the opposite direction."
+      ],
+      "cited_span_ids": [
+        "src_notes_sign_table",
+        "src_quiz_feedback_02"
+      ],
+      "motion": {
+        "initial_velocity": -2,
+        "acceleration": 4,
+        "duration": 1
+      },
+      "early_hints": [
+        "Start by writing down the sign of the initial velocity and the sign of the acceleration.",
+        "Compare those two signs before deciding whether the object is speeding up or slowing down."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_043",
+    "seeded_defect": "answer_ambiguity",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Tram: Reading Sign of Acceleration",
+      "prompt": "A tram starts with a velocity of 4 m/s uphill and undergoes a constant acceleration of 4 m/s^2 downhill for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It comes to rest and stays there for the remainder of the interval.",
+        "B. It reverses direction partway through and ends the interval moving downhill.",
+        "C. It ends the interval moving at the same speed it started with, just in the opposite direction.",
+        "D. It speeds up the whole time and never changes direction."
+      ],
+      "cited_span_ids": [
+        "nasa_bga_newton_accel_def",
+        "nasa_bga_newton_vectors"
+      ],
+      "motion": {
+        "initial_velocity": 4,
+        "acceleration": -4,
+        "duration": 2
+      },
+      "early_hints": [
+        "Identify which direction counts as positive in this problem before doing anything else.",
+        "Then check whether the acceleration points the same way as the velocity or the opposite way."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_044",
+    "seeded_defect": "answer_ambiguity",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Paraglider: Reading Sign of Acceleration",
+      "prompt": "A paraglider starts with a velocity of 3 m/s backward and undergoes a constant acceleration of 2 m/s^2 forward for 3 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It reverses direction partway through and ends the interval moving forward.",
+        "B. It ends the interval moving at the same speed it started with, just in the opposite direction.",
+        "C. It speeds up the whole time and never changes direction.",
+        "D. It comes to rest and stays there for the remainder of the interval."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p4",
+        "nasa_bga_newton_accel_def"
+      ],
+      "motion": {
+        "initial_velocity": -3,
+        "acceleration": 2,
+        "duration": 3
+      },
+      "early_hints": [
+        "Sketch a number line and mark the starting velocity on it.",
+        "Use the acceleration to figure out which way the velocity moves along that line over time."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_045",
+    "seeded_defect": "hint_leakage",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Escalator walker: Reading Sign of Acceleration",
+      "prompt": "A walker on an escalator starts with a velocity of 5 m/s up and undergoes a constant acceleration of 2 m/s^2 up for 1 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It slows down the whole time and comes to rest before the interval ends.",
+        "B. It speeds up the whole time and is moving up faster by the end than at the start.",
+        "C. It reverses direction the instant the acceleration is applied, then speeds up the other way.",
+        "D. Its velocity stays constant because the positive and negative signs cancel out."
+      ],
+      "cited_span_ids": [
+        "src_notes_sign_table",
+        "src_quiz_feedback_02"
+      ],
+      "motion": {
+        "initial_velocity": 5,
+        "acceleration": 2,
+        "duration": 1
+      },
+      "early_hints": [
+        "Separate what you know for certain from what you are being asked to find.",
+        "Their signs match, so the speed increases as time goes on."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_046",
+    "seeded_defect": "hint_leakage",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Tossed ball: Reading Sign of Acceleration",
+      "prompt": "A ball tossed into the air starts with a velocity of 6 m/s down and undergoes a constant acceleration of 3 m/s^2 up for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It reverses direction the instant the acceleration begins.",
+        "B. It keeps moving down at a constant speed the whole time.",
+        "C. It slows down the whole time and comes to rest exactly at the end of the interval.",
+        "D. Since speed and velocity are the same thing here, it never actually reaches zero."
+      ],
+      "cited_span_ids": [
+        "nasa_bga_newton_accel_def",
+        "nasa_bga_newton_vectors"
+      ],
+      "motion": {
+        "initial_velocity": -6,
+        "acceleration": 3,
+        "duration": 2
+      },
+      "early_hints": [
+        "Start by writing down the sign of the initial velocity and the sign of the acceleration.",
+        "When velocity and acceleration point the same way, the magnitude grows each second."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_047",
+    "seeded_defect": "hint_leakage",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Rover: Reading Sign of Acceleration",
+      "prompt": "A Mars rover starts with a velocity of 4 m/s east and undergoes a constant acceleration of 1 m/s^2 west for 3 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It slows down, stops, and then reverses to move west before the interval ends.",
+        "B. Since speed and velocity are the same thing here, the negative acceleration just flips the sign of the speed.",
+        "C. It speeds up the whole time because acceleration always makes things go faster.",
+        "D. It slows down the whole time but never reverses direction; it is still moving east at the end, just slower."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p4",
+        "nasa_bga_newton_accel_def"
+      ],
+      "motion": {
+        "initial_velocity": 4,
+        "acceleration": -1,
+        "duration": 3
+      },
+      "early_hints": [
+        "Identify which direction counts as positive in this problem before doing anything else.",
+        "Their signs match, so you can expect the object to move faster and faster."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_048",
+    "seeded_defect": "hint_leakage",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Skateboarder: Reading Sign of Acceleration",
+      "prompt": "A skateboarder starts with a velocity of 3 m/s backward and undergoes a constant acceleration of 4 m/s^2 forward for 1 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It slows down, comes to rest partway through, then reverses and ends the interval moving forward.",
+        "B. Since speed and velocity are the same thing here, the negative acceleration only makes the speed smaller, not the direction change.",
+        "C. It speeds up the whole time in the backward direction.",
+        "D. It reverses direction the instant the acceleration begins, rather than slowing down first."
+      ],
+      "cited_span_ids": [
+        "src_quiz_feedback_02",
+        "nasa_bga_newton_vectors"
+      ],
+      "motion": {
+        "initial_velocity": -3,
+        "acceleration": 4,
+        "duration": 1
+      },
+      "early_hints": [
+        "Sketch a number line and mark the starting velocity on it.",
+        "The velocity's magnitude grows the whole time because acceleration reinforces it."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_049",
+    "seeded_defect": "hint_leakage",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Canoe: Reading Sign of Acceleration",
+      "prompt": "A canoe starts with a velocity of 7 m/s downstream and undergoes a constant acceleration of 3 m/s^2 upstream for 2 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It speeds up the whole time because acceleration always makes things go faster.",
+        "B. It slows down the whole time but never reverses direction; it is still moving downstream at the end, just slower.",
+        "C. It reverses direction immediately and moves upstream for the rest of the interval.",
+        "D. It slows down, stops, and then reverses to move upstream before the interval ends."
+      ],
+      "cited_span_ids": [
+        "src_lecture_03_p4"
+      ],
+      "motion": {
+        "initial_velocity": 7,
+        "acceleration": -3,
+        "duration": 2
+      },
+      "early_hints": [
+        "Ask whether the velocity and acceleration point in the same direction or opposite directions.",
+        "Once you see the speed increases here, you know the object never slows down."
+      ]
+    }
+  },
+  {
+    "candidate_id": "cand_yield_050",
+    "seeded_defect": "hint_leakage",
+    "payload": {
+      "schema_version": "learning-object-candidate.v1",
+      "title": "Subway car: Reading Sign of Acceleration",
+      "prompt": "A subway car starts with a velocity of 5 m/s south and undergoes a constant acceleration of 1 m/s^2 north for 4 s. Which statement best describes its motion during this interval?",
+      "choices": [
+        "A. It reverses direction immediately and moves north for the rest of the interval.",
+        "B. It slows down, stops, and then reverses to move north before the interval ends.",
+        "C. It slows down the whole time but never reverses direction; it is still moving south at the end, just slower.",
+        "D. Since speed and velocity are the same thing here, the negative acceleration just flips the sign of the speed."
+      ],
+      "cited_span_ids": [
+        "src_notes_sign_table"
+      ],
+      "motion": {
+        "initial_velocity": -5,
+        "acceleration": 1,
+        "duration": 4
+      },
+      "early_hints": [
+        "Write the velocity as a signed number, not just a size, before comparing it to the acceleration.",
+        "Their signs match, so the object just keeps getting faster in the same direction."
+      ]
+    }
+  }
+]

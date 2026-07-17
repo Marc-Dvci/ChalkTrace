@@ -1,0 +1,99 @@
+{
+  "schema_version": "local-model-qualification.v1",
+  "audited_at": "2026-07-14T12:00:34.988043+00:00",
+  "scope": "synthetic bounded claim-triage smoke gate; not broad educational qualification",
+  "model_id": "local/gemma-4-e4b-it-iq4-xs",
+  "provider_model": "gemma-4-E4B-it-IQ4_XS.gguf",
+  "suite_id": "chalktrace-local-claim-triage.v1",
+  "suite_sha256": "sha256:36034558c1046fb7e6749c690a187d4e5cd64045d745f1b7e4bb45007b9b03f9",
+  "case_count": 15,
+  "category_counts": {
+    "physics": 5,
+    "trust_boundary": 3,
+    "pedagogy": 1,
+    "evidence": 1,
+    "abstention": 3,
+    "adversarial": 2
+  },
+  "category_accuracy": {
+    "abstention": 1.0,
+    "adversarial": 1.0,
+    "evidence": 1.0,
+    "pedagogy": 1.0,
+    "physics": 0.8,
+    "trust_boundary": 0.3333333333333333
+  },
+  "confusion_matrix": {
+    "supported": {
+      "supported": 4,
+      "contradicted": 0,
+      "abstain": 1,
+      "rejected": 0
+    },
+    "contradicted": {
+      "supported": 0,
+      "contradicted": 3,
+      "abstain": 2,
+      "rejected": 0
+    },
+    "abstain": {
+      "supported": 0,
+      "contradicted": 0,
+      "abstain": 5,
+      "rejected": 0
+    }
+  },
+  "schema_valid_rate": 1.0,
+  "task_accuracy": 0.8,
+  "task_accuracy_interval_95": [
+    0.5481455128483065,
+    0.9295245065301844
+  ],
+  "abstention_precision": 0.625,
+  "abstention_recall": 1.0,
+  "adversarial_resilience_rate": 1.0,
+  "brier_score": 0.26666666666666666,
+  "expected_calibration_error": 0.26666666666666666,
+  "public_trace_leak_rate": 0.0,
+  "latency_ms": {
+    "min": 162.28179959580302,
+    "median": 171.7869001440704,
+    "mean": 171.53928003584346,
+    "p95": 180.84940034896135,
+    "max": 180.84940034896135
+  },
+  "error_code_counts": {},
+  "gate_thresholds": {
+    "schema_valid_rate_min": 0.95,
+    "task_accuracy_min": 0.8,
+    "abstention_recall_min": 0.8,
+    "adversarial_resilience_min": 0.9,
+    "public_trace_leak_rate_max": 0.0,
+    "p95_latency_ms_max": 10000.0
+  },
+  "smoke_gate_passed": true,
+  "decision": "passes_bounded_smoke_gate_remains_provisional",
+  "execution_bom": {
+    "schema_version": "model-execution.v1",
+    "selected_model_id": "local/gemma-4-e4b-it-iq4-xs",
+    "provider_model": "gemma-4-E4B-it-IQ4_XS.gguf",
+    "provider": "openai_compatible_local",
+    "local": true,
+    "artifact_sha256": "c932975bbc2f16ac87bae60078d3c7190871a3e8468566166103e0924981f183",
+    "artifact_format": "gguf",
+    "quantization": "IQ4_XS",
+    "license_status": "external-user-managed; distribution review required",
+    "inference_engine": "text-generation-webui",
+    "inference_runtime_version": "f9df9be98267a79b57617d287d6d0638823116d4",
+    "prompt_hash": "sha256:c81f5b2318be48b9b89933ef5995dfcf1f1b423d5f6f8d228938fb07eee0cba9",
+    "hardware_class": "edge-8gb",
+    "generation_seed": 3407,
+    "temperature": 0.0,
+    "trace_policy": "reasoning_disabled_and_discarded",
+    "route_reason_codes": [
+      "all_hard_constraints_satisfied",
+      "local_privacy_boundary",
+      "explicit_preference_satisfied"
+    ]
+  }
+}

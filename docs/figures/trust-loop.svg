@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-labelledby="title desc">
+<title id="title">The ChalkTrace trust loop</title>
+<desc id="desc">Course evidence becomes a typed candidate, passes seven exact-hash verifiers or is blocked, receives an Ed25519 ProofCard, reaches the learner session, and every consequential claim can be challenged, withdrawn, and rebuilt.</desc>
+<style>
+  .bg { fill: #f8f4ea; } .title { font: 700 24px system-ui; fill: #18231f; }
+  .subtitle { font: 13px system-ui; fill: #52605a; }
+  .box { fill: #ffffff; stroke: #18231f; stroke-opacity: .18; rx: 10; }
+  .boxgreen { fill: #2f5d4c; } .boxcoral { fill: #c96f5a; }
+  .label { font: 700 14px system-ui; fill: #18231f; } .sub { font: 11px system-ui; fill: #52605a; }
+  .labelw { font: 700 14px system-ui; fill: #ffffff; } .subw { font: 11px system-ui; fill: #f8f4ea; }
+  .edge { stroke: #18231f; stroke-width: 1.6; fill: none; marker-end: url(#arrow); opacity: .75; }
+  .edgecoral { stroke: #c96f5a; stroke-width: 1.6; fill: none; marker-end: url(#arrowcoral); }
+  .edgelabel { font: 700 11px system-ui; fill: #52605a; }
+  .note { font: 13px system-ui; fill: #52605a; }
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#18231f" opacity=".75"/></marker>
+  <marker id="arrowcoral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c96f5a"/></marker>
+</defs>
+<rect width="960" height="470" class="bg" rx="14"/>
+<text x="24" y="44" class="title">Models propose. Evidence publishes. Learners can challenge.</text>
+<text x="24" y="70" class="subtitle">One publication boundary releases content; every consequential claim carries evidence and can be re-opened.</text>
+
+<rect x="24" y="100" width="145" height="64" rx="10" class="box"/>
+<text x="96.5" y="127" class="label" text-anchor="middle">Course evidence</text>
+<text x="96.5" y="146" class="sub" text-anchor="middle">content-addressed spans</text>
+
+<rect x="193" y="100" width="145" height="64" rx="10" class="box"/>
+<text x="265.5" y="127" class="label" text-anchor="middle">Typed candidate</text>
+<text x="265.5" y="146" class="sub" text-anchor="middle">strict contracts</text>
+
+<rect x="362" y="100" width="185" height="64" rx="10" class="box"/>
+<text x="454.5" y="127" class="label" text-anchor="middle">Seven verifiers</text>
+<text x="454.5" y="146" class="sub" text-anchor="middle">exact-hash · attributable</text>
+
+<rect x="571" y="100" width="165" height="64" rx="10" class="boxgreen"/>
+<text x="653.5" y="127" class="labelw" text-anchor="middle">Ed25519 ProofCard</text>
+<text x="653.5" y="146" class="subw" text-anchor="middle">trusted release keys</text>
+
+<rect x="760" y="100" width="176" height="64" rx="10" class="box"/>
+<text x="848" y="127" class="label" text-anchor="middle">Learner session</text>
+<text x="848" y="146" class="sub" text-anchor="middle">signed DecisionCards</text>
+
+<line x1="169" y1="132" x2="188" y2="132" class="edge"/>
+<line x1="338" y1="132" x2="357" y2="132" class="edge"/>
+<line x1="547" y1="132" x2="566" y2="132" class="edge"/>
+<text x="556.5" y="93" class="edgelabel" text-anchor="middle">all pass</text>
+<line x1="736" y1="132" x2="755" y2="132" class="edge"/>
+
+<line x1="454.5" y1="164" x2="454.5" y2="205" class="edgecoral"/>
+<text x="466" y="190" class="edgelabel">any check fails</text>
+<rect x="362" y="210" width="185" height="56" rx="10" class="boxcoral"/>
+<text x="454.5" y="234" class="labelw" text-anchor="middle">Blocked candidate</text>
+<text x="454.5" y="252" class="subw" text-anchor="middle">evidence kept · cannot publish</text>
+
+<line x1="884" y1="164" x2="884" y2="305" class="edge"/>
+<text x="892" y="240" class="edgelabel">challenge</text>
+<text x="892" y="254" class="edgelabel">this claim</text>
+
+<rect x="760" y="310" width="176" height="64" rx="10" class="box"/>
+<text x="848" y="337" class="label" text-anchor="middle">Learner challenge</text>
+<text x="848" y="356" class="sub" text-anchor="middle">reason recorded</text>
+
+<rect x="540" y="310" width="180" height="64" rx="10" class="box"/>
+<text x="630" y="337" class="label" text-anchor="middle">Cited-span re-check</text>
+<text x="630" y="356" class="sub" text-anchor="middle">owning verifiers only</text>
+
+<rect x="150" y="310" width="350" height="64" rx="10" class="boxcoral"/>
+<text x="325" y="337" class="labelw" text-anchor="middle">Withdraw or uphold</text>
+<text x="325" y="356" class="subw" text-anchor="middle">weight 0.18 → 0.00 · plan rebuilt · stale cache revoked</text>
+
+<line x1="755" y1="342" x2="725" y2="342" class="edge"/>
+<line x1="535" y1="342" x2="505" y2="342" class="edge"/>
+<path d="M 325 310 L 325 288 L 812 288 L 812 169" fill="none" class="edgecoral"/>
+<text x="568" y="281" class="edgelabel" text-anchor="middle">the rebuilt path reaches the learner</text>
+
+<text x="24" y="440" class="note">Every arrow is inspectable in-product: sources, checks, receipts, decisions, and withdrawals. Deterministic code owns publication authority.</text>
+</svg>

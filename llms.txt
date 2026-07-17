@@ -1,0 +1,32 @@
+# ChalkTrace
+> Proof-carrying adaptive learning with challengeable decisions.
+
+ChalkTrace delivers an interactive Engineering Mechanics lesson whose exact sources, verification checks, release identity, grading boundary, and next-step decision are inspectable.
+
+## Signature interaction
+A learner can challenge a consequential claim. ChalkTrace freezes the target, reruns its owning checks, withdraws unsupported state, rebuilds dependent plans, and revokes stale cached projections.
+
+## Product surfaces
+- Learn: synchronized simulation, graph, sign table, protected hints, trusted feedback, and adaptive next step.
+- Course map: prerequisite graph with exact cited evidence and license metadata.
+- Build & verify: data-driven publication pipeline and blocked-candidate evidence.
+- Evidence trace: source-to-decision lineage with ProofCards and challenge controls.
+- Instructor: challenge review queue, coverage, bottlenecks, and source health from live data.
+
+## Technical foundation
+- Exact-hash, seven-check publication gate
+- 2,048-case executable Mechanics oracle
+- Real public-domain NASA course regions bound into the released lesson
+- `chalktrace ingest`: any course file becomes content-addressed spans and a quarantined candidate
+- Measured gate yield: 30/30 seeded defects blocked, 20/20 clean candidates published, deterministic
+- Trusted Ed25519 ProofCards and session-signed DecisionCards
+- Private-answer boundary across API, browser, logs, artifacts, and receipts
+- Dependency-aware withdrawal and cache revocation
+- Offline-capable React experience backed by FastAPI
+- Seven least-authority MCP learning and inspection tools
+
+## Development provenance
+GPT-5.6 Sol in ChatGPT Deep Research planned and researched the product. Codex built and audited the implementation across recorded sessions, including three core build sessions and a final audit session. Human decisions defined the theme, narrowed the strategy to one complete vertical slice, and kept consequential authority in deterministic code.
+
+## Product thesis
+Models propose. Evidence publishes. Learners can challenge everything that shapes their path.

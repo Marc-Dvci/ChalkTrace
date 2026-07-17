@@ -1,0 +1,19 @@
+{
+  "title": "Speeding Up or Slowing Down? Test the Signs",
+  "objective": "Determine acceleration from changes in velocity over time and use the directions of velocity and acceleration to classify one-dimensional motion as speeding up or slowing down.",
+  "source_span_ids": [
+    "ing_02_vector_quantities_in_the",
+    "ing_03_the_second_law_accelerat",
+    "ing_04_course_team_note_not_nas"
+  ],
+  "target_misconception": "A negative acceleration always means an object is slowing down, regardless of the direction of its velocity.",
+  "interaction": "Learners manipulate initial velocity, final velocity, and elapsed time on a one-dimensional motion panel. For each trial, they calculate acceleration, predict whether speed increases or decreases, and justify the prediction by comparing the directions or signs of velocity and acceleration. The panel then displays the resulting velocity-time change so learners can test and revise their prediction.",
+  "testable_claims": [
+    "Velocity and acceleration each have both magnitude and direction.",
+    "Acceleration equals the change in velocity divided by the change in time.",
+    "The sign of acceleration alone does not determine whether an object speeds up or slows down.",
+    "When velocity and acceleration have the same sign along a line, the object's speed increases.",
+    "When velocity and acceleration have opposite signs along a line, the object's speed decreases.",
+    "Changing the elapsed time while holding the velocity change constant changes the acceleration magnitude."
+  ]
+}

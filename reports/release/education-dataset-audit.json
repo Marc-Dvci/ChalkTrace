@@ -1,0 +1,66 @@
+{
+  "schema_version": "education-dataset-audit.v1",
+  "audited_at": "2026-07-14T11:40:40.113296+00:00",
+  "scope": "aggregate-only local audit; raw learner or question records are never emitted",
+  "release_data_policy": "raw datasets excluded from Git and container contexts",
+  "license_gate": {
+    "status": "blocked_pending_authoritative_terms_and_provenance",
+    "training_or_submission_authorized": false,
+    "reason": "all three downloaded Kaggle mirrors report an unknown license"
+  },
+  "assistments": {
+    "present": true,
+    "sha256": "sha256:f4668df68191c813b90540dff0359fa6a68a7169d503b80d1a7d2364f8bdb689",
+    "bytes": 82674440,
+    "rows": 525534,
+    "learner_count": 4217,
+    "skill_count": 123,
+    "correct_rate": 0.6794707859053839,
+    "invalid_binary_labels": 0,
+    "missing_skill_rows": 66326,
+    "duplicate_order_ids": 178674,
+    "contains_pseudonymous_learner_events": true,
+    "quasi_identifier_columns": [
+      "answer_text",
+      "school_id",
+      "student_class_id",
+      "teacher_id",
+      "user_id"
+    ],
+    "required_split_unit": "user_id"
+  },
+  "eedi": {
+    "present": true,
+    "train_sha256": "sha256:b28a36b07f0b92240a8b4f13f8433cd51d773ce313d7057697b9aab1c6c4a118",
+    "mapping_sha256": "sha256:7dfe3f9d60aded09aedc1c7d2ba2a94f428392f2ee5cce700e3394dae8b8bb05",
+    "bytes": 3944044,
+    "question_rows": 12473,
+    "subject_count": 164,
+    "construct_count": 758,
+    "mapping_label_count": 4791,
+    "wrong_option_count": 37419,
+    "labeled_wrong_options": 19799,
+    "label_coverage": 0.5291162243779898,
+    "unlabeled_wrong_options": 17620,
+    "unmapped_misconception_labels": 0,
+    "correct_option_misconception_labels": 0,
+    "invalid_correct_answers": 0,
+    "duplicate_question_content": 0,
+    "required_split_unit": "normalized_question_content_hash"
+  },
+  "ednet_kt1": {
+    "present": true,
+    "order_independent_manifest_checksum": "sha256-sum:fa48b6b3497fb997c9c1637b4abe1146b6c5f93323cdccb4fb6501d5ef189d02",
+    "file_count": 784309,
+    "bytes": 3072366053,
+    "sample_method": "lowest SHA-256 filename ranks",
+    "sampled_file_count": 256,
+    "sampled_rows": 17897,
+    "sample_schema_failures": 0,
+    "sample_invalid_answers": 1,
+    "sample_negative_or_invalid_elapsed_time": 0,
+    "correctness_derivable": false,
+    "blocker": "contents/question metadata is absent; answers cannot be scored",
+    "required_split_unit": "per-user filename"
+  }
+}

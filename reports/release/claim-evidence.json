@@ -1,0 +1,82 @@
+{
+  "schema_version": "chalktrace-claim-evidence.v2",
+  "release_fixture_hash": "sha256:39e5c948989d09d15ab9efbdae67fe9dbcb2902bc4d9fe84a39c57b94f556d72",
+  "scope": "local contest release",
+  "claims": [
+    {
+      "claim": "The delivered Engineering Mechanics learning object carries seven computed checks bound to its exact candidate hash and active policy.",
+      "evidence": "chalktrace/sample.py, chalktrace/verification/gate.py, sample_course/expected/proof-card.json, tests/unit/test_verification_gate.py, tests/unit/test_proof_card.py",
+      "status": "verified"
+    },
+    {
+      "claim": "A candidate cannot publish through the release gate when evidence is missing, duplicated, stale, indeterminate, failed, unattributed, or tampered.",
+      "evidence": "chalktrace/verification/gate.py and tests/unit/test_verification_gate.py",
+      "status": "verified"
+    },
+    {
+      "claim": "The ProofCard is accepted only when its release key is trusted and its candidate, source bindings, policy, checks, and freshly recomputed repository evidence match.",
+      "evidence": "chalktrace/verification/proof.py, trusted-release-keys.json, test_proof_card.py, release_check.py",
+      "status": "verified"
+    },
+    {
+      "claim": "The executable mechanics verifier passes exactly 2,048 generated velocity/acceleration cases for the release policy.",
+      "evidence": "chalktrace/domain, apps/web/src/motion.ts, Python/TypeScript 2,048-case tests, scripts/release_check.py",
+      "status": "verified_2048_cases"
+    },
+    {
+      "claim": "Canonical answers and private rationales are absent from the public demo projection, browser contracts, DecisionCards, and ProofCards.",
+      "evidence": "chalktrace/api/app.py, chalktrace/sample.py, public-boundary integration/unit tests, release_check.py",
+      "status": "verified"
+    },
+    {
+      "claim": "A cited-span-only assessment-frequency challenge exposes attributable checks and, when support fails, persists a process-local withdrawal, changes planning weight from 0.18 to 0.00, rebuilds the rationale, increments state, and revokes the cached demo projection.",
+      "evidence": "chalktrace/verification/claims.py, chalktrace/api/app.py, unit and API challenge tests",
+      "status": "verified_process_local"
+    },
+    {
+      "claim": "Adaptive decisions expose uncertainty, eligibility, alternatives, reason codes, policy evidence, and a session signature without claiming release identity.",
+      "evidence": "chalktrace/learning, chalktrace/api/app.py, apps/web/src/App.tsx, decision-card and API tests",
+      "status": "verified_session_scope"
+    },
+    {
+      "claim": "The web publication pipeline derives pass/blocked status and check counts from ProofCard data and signature verification.",
+      "evidence": "apps/web/src/App.tsx and apps/web/src/App.test.tsx",
+      "status": "verified"
+    },
+    {
+      "claim": "Blocked candidates expose safe excerpts, candidate/evidence hashes, verifier references, and explicit redaction reasons without publishing private oracle outputs or answer identities.",
+      "evidence": "chalktrace/sample.py, public-boundary tests, apps/web/src/App.tsx",
+      "status": "verified_redacted"
+    },
+    {
+      "claim": "Canonical public lesson/proof projections and same-origin static assets are cacheable offline; no-store session projections and authoritative actions are not cached, and the UI reports readiness from actual cache entries.",
+      "evidence": "apps/web/public/sw.js and tests/unit/test_service_worker_policy.py",
+      "status": "verified_bounded_offline_scope"
+    },
+    {
+      "claim": "The optional MCP server is disabled by default, requires a dedicated token outside development, keeps bounded state, shares challenge withdrawals with the browser session, and exposes exactly seven least-authority tools without direct answer-key or publication authority.",
+      "evidence": "chalktrace/config.py, chalktrace/api/app.py, chalktrace/mcp/server.py, MCP/API tests, scripts/release_check.py",
+      "status": "verified_bounded_optional"
+    },
+    {
+      "claim": "GPT-5.6 Sol in ChatGPT Deep Research planned and researched the product; Codex built and audited it across three recorded core sessions; human decisions defined theme, scope, signature interaction, and authority boundaries.",
+      "evidence": "README.md, docs/codex-workflow.md, Feedback ID.txt",
+      "status": "documented_provenance"
+    },
+    {
+      "claim": "The dependency-license audit matches the exact Python and npm lock hashes with no unresolved exceptions, and the SPDX 2.3 SBOM component count matches.",
+      "evidence": "reports/release/dependency-license-audit.json, reports/release/sbom.spdx.json, scripts/release_check.py",
+      "status": "verified"
+    },
+    {
+      "claim": "The product improves measured learner outcomes.",
+      "evidence": "No controlled delayed-recall or transfer study is part of this release.",
+      "status": "not_claimed"
+    },
+    {
+      "claim": "The hosted submission is available to judges.",
+      "evidence": "docs/submission-checklist.md",
+      "status": "pending_external"
+    }
+  ]
+}

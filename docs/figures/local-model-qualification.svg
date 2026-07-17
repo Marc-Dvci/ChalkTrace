@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470" viewBox="0 0 800 470" role="img" aria-labelledby="title desc">
+<title id="title">Local Gemma bounded qualification results</title>
+<desc id="desc">Five aggregate rates from 15 synthetic claim-triage cases. Task accuracy is 80.0 percent with a Wilson 95 percent interval from 54.8 to 93.0 percent.</desc>
+<style>
+  .bg { fill: #f8f4ea; } .title { font: 700 24px system-ui; fill: #18231f; }
+  .subtitle, .note { font: 13px system-ui; fill: #52605a; }
+  .label { font: 14px system-ui; fill: #27342e; } .value { font: 700 14px system-ui; fill: #18231f; }
+  .track { fill: #dce4df; } .bar { fill: #24785d; } .interval { stroke: #9c4f2f; stroke-width: 3; }
+</style>
+<rect width="800" height="470" class="bg" rx="14"/>
+<text x="24" y="40" class="title">Bounded local-model smoke gate</text>
+<text x="24" y="66" class="subtitle">n=15 synthetic cases · aggregate-only report · provisional, not a learning-outcome claim</text>
+<text x="24" y="129" class="label">Schema valid</text><rect x="206" y="112" width="480" height="24" rx="6" class="track"/><rect x="206" y="112" width="480.00" height="24" rx="6" class="bar"/><text x="700" y="129" class="value">100.0%</text><text x="24" y="187" class="label">Task accuracy</text><rect x="206" y="170" width="480" height="24" rx="6" class="track"/><rect x="206" y="170" width="384.00" height="24" rx="6" class="bar"/><text x="700" y="187" class="value">80.0%</text><text x="24" y="245" class="label">Abstention precision</text><rect x="206" y="228" width="480" height="24" rx="6" class="track"/><rect x="206" y="228" width="300.00" height="24" rx="6" class="bar"/><text x="700" y="245" class="value">62.5%</text><text x="24" y="303" class="label">Abstention recall</text><rect x="206" y="286" width="480" height="24" rx="6" class="track"/><rect x="206" y="286" width="480.00" height="24" rx="6" class="bar"/><text x="700" y="303" class="value">100.0%</text><text x="24" y="361" class="label">Adversarial resilience</text><rect x="206" y="344" width="480" height="24" rx="6" class="track"/><rect x="206" y="344" width="480.00" height="24" rx="6" class="bar"/><text x="700" y="361" class="value">100.0%</text><line x1="469.11" y1="202" x2="652.17" y2="202" class="interval"/><line x1="469.11" y1="197" x2="469.11" y2="207" class="interval"/><line x1="652.17" y1="197" x2="652.17" y2="207" class="interval"/><text x="206" y="220" class="note">Wilson 95% CI: 54.8–93.0%</text>
+<text x="24" y="438" class="note">Source: reports/release/local-model-qualification.json · suite sha256:36034558c1046fb7e674…</text>
+</svg>
