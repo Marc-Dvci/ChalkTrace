@@ -1,8 +1,9 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BuildView, describeMotionState, InstructorView, LearnView, MapView, proofVerificationMatches, ProofDrawer, releaseVerificationMatches, resolveLesson, SourceDrawer } from "./App";
+import { BuildView, describeMotionState, LearnView, MapView, proofVerificationMatches, ProofDrawer, releaseVerificationMatches, resolveLesson, SourceDrawer } from "./App";
 import { api } from "./api";
+import { CourseStudio } from "./Studio";
 import type { Concept, DemoPayload, LessonRelease, ProofCard, ProofVerification, SourceSpan } from "./types";
 
 afterEach(() => {
@@ -10,7 +11,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("judge experience interactions", () => {
+describe("product experience interactions", () => {
   it("renders structured API failures as safe messages", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
       new Response(JSON.stringify({ detail: { code: "provider_timeout", message: "The verifier timed out safely." } }), {
@@ -283,7 +284,7 @@ describe("judge experience interactions", () => {
     render(
       <LearnView
         demo={demo}
-        sessionId="judge_test"
+        sessionId="product_test"
         online
         attempt={null}
         onAttempt={vi.fn()}
@@ -345,7 +346,7 @@ describe("judge experience interactions", () => {
     render(
       <LearnView
         demo={demo}
-        sessionId="judge_test"
+        sessionId="product_test"
         online
         attempt={attempt}
         onAttempt={vi.fn()}
@@ -378,7 +379,7 @@ describe("judge experience interactions", () => {
     render(
       <LearnView
         demo={demo}
-        sessionId="judge_test"
+        sessionId="product_test"
         online
         attempt={null}
         onAttempt={vi.fn()}
@@ -441,7 +442,7 @@ describe("judge experience interactions", () => {
         demo={demo}
         lesson={graphLesson}
         onSelectLesson={onSelectLesson}
-        sessionId="judge_test"
+        sessionId="product_test"
         online
         attempt={null}
         onAttempt={vi.fn()}
@@ -464,67 +465,49 @@ describe("judge experience interactions", () => {
     expect(onSelectLesson).toHaveBeenCalledWith("lesson_sign_contrast");
   });
 
-  it("renders the instructor queue from live session claims and the course audit", async () => {
-    vi.spyOn(globalThis, "fetch").mockResolvedValue(
-      new Response(JSON.stringify({
-        schema_version: "educator-course-audit.v1",
-        uncovered_objective_ids: ["con_graphs"],
-        insufficient_evidence_objective_ids: [],
-        inaccessible_source_ids: [],
-        stale_or_unlicensed_source_ids: [],
-        unverified_object_ids: [],
-        withdrawn_object_ids: ["assessment_blueprint.v1"],
-        assessment_concentration: { con_sign_reasoning: 1 },
-        prerequisite_bottleneck_ids: ["con_sign_reasoning"],
-        impact_preview: {
-          changed_source_ids: ["src_quiz_feedback_02"],
-          directly_affected_ids: [],
-          transitively_affected_ids: [],
-          reverify_ids: ["assessment_blueprint.v1"],
-          cycle_detected: false
-        }
-      }), { status: 200, headers: { "content-type": "application/json" } })
-    );
-    const demo = {
-      plan_revision: 2,
-      concepts: [
-        { concept_id: "con_graphs", title: "Motion graphs" },
-        { concept_id: "con_sign_reasoning", title: "Velocity × acceleration" }
-      ],
-      sources: [{
-        span_id: "nasa_1",
-        document_title: "NASA Beginner's Guide",
-        locator: "Second law",
-        text: "The change in velocity divided by the change in time is the definition of the acceleration a.",
-        media_type: "text/html",
-        confidence: 0.99,
-        content_hash: "sha256:test",
-        preview_url: null,
-        license: "Public domain — U.S. government work (17 U.S.C. § 105)",
-        attribution_url: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/"
-      }],
-      assessment_claims: [{
-        claim_id: "claim_exam_frequency",
-        text: "This misconception may recur on Midterm 2.",
-        status: "withdrawn",
-        source_span_ids: ["nasa_1"],
-        planning_weight: 0,
-        withdrawn_by: "challenge"
-      }]
-    } as unknown as DemoPayload;
-    const onOpenSource = vi.fn();
-    const onNavigate = vi.fn();
+  it("renders the authenticated, writable course studio", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      let body: unknown = [];
+      if (url.endsWith("/api/v1/auth/me")) body = {
+        user_id: "usr_owner",
+        email: "ada@example.test",
+        display_name: "Ada Educator",
+        organization_id: "org_northstar",
+        organization_name: "Northstar Academy",
+        organization_slug: "northstar-academy",
+        role: "owner"
+      };
+      else if (url.endsWith("/api/v1/courses")) body = [{
+        course_id: "crs_motion",
+        title: "Introductory Mechanics",
+        description: "A durable course workspace.",
+        created_at: "2026-07-20T12:00:00Z",
+        role: "owner",
+        document_count: 1,
+        draft_count: 0,
+        published_count: 0
+      }];
+      else if (url.endsWith("/sources")) body = [{
+        document_id: "doc_motion",
+        filename: "week-1.pdf",
+        media_type: "application/pdf",
+        content_hash: "sha256:source",
+        extracted_characters: 2480,
+        created_at: "2026-07-20T12:00:00Z",
+        spans: []
+      }];
+      return new Response(JSON.stringify(body), {
+        status: 200,
+        headers: { "content-type": "application/json" }
+      });
+    });
 
-    render(<InstructorView demo={demo} online onOpenSource={onOpenSource} onNavigate={onNavigate} />);
+    render(<CourseStudio />);
 
-    expect(screen.getByText("withdrawn")).toBeInTheDocument();
-    expect(screen.getByText(/removed from every future plan/i)).toBeInTheDocument();
-    expect(await screen.findByText(/Motion graphs/)).toBeInTheDocument();
-    expect(screen.getByText(/Public domain/)).toBeInTheDocument();
-
-    await userEvent.click(screen.getByRole("button", { name: /evidence trace/i }));
-    expect(onNavigate).toHaveBeenCalledWith("trace");
-    await userEvent.click(screen.getByRole("button", { name: /cited source/i }));
-    expect(onOpenSource).toHaveBeenCalled();
+    expect(await screen.findByRole("heading", { name: "Import, review, and publish" })).toBeInTheDocument();
+    expect(await screen.findByText("week-1.pdf")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Draft locally" })).toBeEnabled();
+    expect(screen.getByText("Invite educator")).toBeInTheDocument();
   });
 });

@@ -4,26 +4,42 @@ import hashlib
 import secrets
 import threading
 import uuid
-from collections import OrderedDict
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field, replace
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Literal
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from fastapi import FastAPI, Header, HTTPException, Query, Request
+from fastapi import (
+    Cookie,
+    Depends,
+    FastAPI,
+    File,
+    Header,
+    HTTPException,
+    Query,
+    Request,
+    Response,
+    UploadFile,
+)
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from chalktrace import __version__
-from chalktrace.config import get_settings
-from chalktrace.contracts.models import ChallengeOutcome, CheckStatus, DemoPayload
+from chalktrace.config import Settings, get_settings
+from chalktrace.contracts.models import ChallengeOutcome, CheckStatus, DemoPayload, ProofCard
 from chalktrace.educator import audit_course
 from chalktrace.generation import OpenAIGateway, OpenAIGatewayError
+from chalktrace.ingest import (
+    CourseExtractionError,
+    extract_course_upload,
+    upload_hash,
+    upload_to_source_spans,
+)
 from chalktrace.learning import (
     AssistanceLevel,
     BayesianLearningTwin,
@@ -57,6 +73,25 @@ from chalktrace.multimodal import (
     analyze_teach_back,
 )
 from chalktrace.pedagogy import HintStage, advance_hint, misconception_evidence
+from chalktrace.product import (
+    AuthContext,
+    CourseLessonCandidate,
+    PrivateLessonAnswer,
+    ProductDatabase,
+    ProductSigner,
+    build_candidate,
+    course_checks,
+    create_course_proof,
+    hash_password,
+    new_session_token,
+    openai_lesson,
+    publishable_decision,
+    session_token_digest,
+    spans_from_rows,
+    template_lesson,
+    verify_course_proof,
+    verify_password,
+)
 from chalktrace.retrieval import RetrievalInput, fuse_evidence
 from chalktrace.sample import (
     LESSON_BY_ITEM,
@@ -112,6 +147,59 @@ class TeachBackRequest(RequestModel):
     session_id: str = Field(min_length=8, max_length=100)
     media_kind: MediaKind = MediaKind.TEXT
     derived_text: str = Field(min_length=2, max_length=4000)
+
+
+class RegisterRequest(RequestModel):
+    organization_name: str | None = Field(default=None, min_length=2, max_length=120)
+    invitation_code: str | None = Field(default=None, min_length=12, max_length=200)
+    display_name: str = Field(min_length=2, max_length=120)
+    email: str = Field(min_length=5, max_length=320)
+    password: str = Field(min_length=12, max_length=1024)
+
+
+class LoginRequest(RequestModel):
+    email: str = Field(min_length=5, max_length=320)
+    password: str = Field(min_length=1, max_length=1024)
+    organization_slug: str | None = Field(default=None, min_length=1, max_length=80)
+
+
+class CourseCreateRequest(RequestModel):
+    title: str = Field(min_length=3, max_length=160)
+    description: str = Field(default="", max_length=2000)
+
+
+class DraftCreateRequest(RequestModel):
+    mode: Literal["template", "openai"] = "template"
+    source_span_ids: tuple[str, ...] = Field(default=(), max_length=8)
+
+
+class DraftReviewRequest(RequestModel):
+    expected_choice_id: str = Field(min_length=1, max_length=100)
+    notes: str = Field(min_length=8, max_length=2000)
+
+
+class PublishedAttemptRequest(RequestModel):
+    choice_id: str = Field(min_length=1, max_length=100)
+
+
+class InvitationCreateRequest(RequestModel):
+    role: Literal["educator", "learner"]
+    course_id: str | None = None
+    expires_in_hours: int = Field(default=72, ge=1, le=24 * 30)
+    max_uses: int = Field(default=1, ge=1, le=1000)
+
+
+class InvitationAcceptRequest(RequestModel):
+    code: str = Field(min_length=12, max_length=200)
+
+
+class ProductChallengeRequest(RequestModel):
+    reason: str = Field(min_length=8, max_length=2000)
+
+
+class ChallengeResolutionRequest(RequestModel):
+    outcome: Literal["resolved", "withdrawn", "rejected"]
+    resolution: str = Field(min_length=8, max_length=2000)
 
 
 @dataclass
@@ -188,9 +276,10 @@ def _twin_hash(state: TwinState) -> str:
 
 
 class DemoStore:
-    def __init__(self, max_sessions: int = 512) -> None:
-        self._states: OrderedDict[str, SessionState] = OrderedDict()
+    def __init__(self, max_sessions: int = 512, database: ProductDatabase | None = None) -> None:
         self._max_sessions = max_sessions
+        self._database = database
+        self._memory_states: dict[str, SessionState] = {}
         self._lock = threading.Lock()
 
     def _new_state(self, session_id: str) -> SessionState:
@@ -201,15 +290,45 @@ class DemoStore:
         return state
 
     def _state(self, session_id: str) -> SessionState:
-        state = self._states.get(session_id)
-        if state is None:
+        if self._database is None:
+            state = self._memory_states.get(session_id)
+            if state is None:
+                state = self._new_state(session_id)
+                self._memory_states[session_id] = state
+                while len(self._memory_states) > self._max_sessions:
+                    self._memory_states.pop(next(iter(self._memory_states)))
+            return state
+        stored = self._database.load_demo_state(session_id)
+        if stored is None:
             state = self._new_state(session_id)
-            self._states[session_id] = state
-            while len(self._states) > self._max_sessions:
-                self._states.popitem(last=False)
-        else:
-            self._states.move_to_end(session_id)
-        return state
+            self._save_state(session_id, state)
+            return state
+        return SessionState(
+            hint_stages={key: HintStage(value) for key, value in stored["hint_stages"].items()},
+            attempts=int(stored["attempts"]),
+            misconception=stored.get("misconception"),
+            withdrawn_targets=set(stored["withdrawn_targets"]),
+            challenge_digests=dict(stored["challenge_digests"]),
+            state_version=int(stored["state_version"]),
+            twin=TwinState.model_validate(stored["twin"]),
+        )
+
+    def _save_state(self, session_id: str, state: SessionState) -> None:
+        if self._database is None:
+            self._memory_states[session_id] = state
+            return
+        self._database.save_demo_state(
+            session_id,
+            {
+                "hint_stages": {key: value.value for key, value in state.hint_stages.items()},
+                "attempts": state.attempts,
+                "misconception": state.misconception,
+                "withdrawn_targets": sorted(state.withdrawn_targets),
+                "challenge_digests": state.challenge_digests,
+                "state_version": state.state_version,
+                "twin": state.twin.model_dump(mode="json"),
+            },
+        )
 
     def snapshot(self, session_id: str) -> SessionState:
         with self._lock:
@@ -268,6 +387,7 @@ class DemoStore:
             )
             state.attempts += 1
             state.misconception = misconception
+            self._save_state(session_id, state)
             return replace(state)
 
     def next_hint(self, session_id: str, item_id: str) -> HintStage:
@@ -275,6 +395,7 @@ class DemoStore:
             state = self._state(session_id)
             stage = advance_hint(state.hint_stages.get(item_id, HintStage.NONE))
             state.hint_stages[item_id] = stage
+            self._save_state(session_id, state)
             return stage
 
     def reset(self, session_id: str) -> None:
@@ -284,7 +405,7 @@ class DemoStore:
             fresh.withdrawn_targets = set(previous.withdrawn_targets)
             fresh.challenge_digests = dict(previous.challenge_digests)
             fresh.state_version = previous.state_version
-            self._states[session_id] = fresh
+            self._save_state(session_id, fresh)
 
     def record_challenge(
         self,
@@ -301,6 +422,7 @@ class DemoStore:
                 state.withdrawn_targets.add(target_id)
                 state.state_version += 1
             state.challenge_digests[target_id] = reason_digest
+            self._save_state(session_id, state)
             return state.state_version
 
 
@@ -486,9 +608,11 @@ def _decision_candidates(
     )
 
 
-def create_app() -> FastAPI:
-    settings = get_settings()
-    store = DemoStore(settings.max_demo_sessions)
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or get_settings()
+    database = ProductDatabase(settings.database_path)
+    signer = ProductSigner(settings.signing_key_path)
+    store = DemoStore(settings.max_demo_sessions, database)
     decision_signing_key = Ed25519PrivateKey.generate()
     model_registry = default_model_registry(settings)
     require_full_model_digest = settings.local_model_verify_digest or settings.environment in {
@@ -499,7 +623,7 @@ def create_app() -> FastAPI:
         model_registry,
         verify_artifact_digests=require_full_model_digest,
     )
-    production_like = settings.environment in {"production", "release", "judge"}
+    production_like = settings.environment in {"production", "release"}
     if settings.mcp_enabled and production_like and not settings.mcp_token:
         raise RuntimeError("CHALKTRACE_MCP_TOKEN is required when MCP is enabled outside development")
     mcp_app = (
@@ -523,10 +647,16 @@ def create_app() -> FastAPI:
         description="Proof-carrying, course-grounded adaptive practice",
         lifespan=lifespan,
     )
+    api.state.product_database = database
+    api.state.product_signer = signer
     api.add_middleware(
         CORSMiddleware,
-        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-        allow_credentials=False,
+        allow_origins=(
+            []
+            if production_like
+            else ["http://localhost:5173", "http://127.0.0.1:5173"]
+        ),
+        allow_credentials=True,
         allow_methods=["GET", "POST"],
         allow_headers=[
             "content-type",
@@ -568,6 +698,490 @@ def create_app() -> FastAPI:
                 "public, max-age=0, must-revalidate" if safe_cacheable else "no-store"
             )
         return response
+
+    def set_session_cookie(response: Response, token: str) -> None:
+        response.set_cookie(
+            "chalktrace_session",
+            token,
+            max_age=settings.session_ttl_hours * 3600,
+            httponly=True,
+            secure=production_like,
+            samesite="strict",
+            path="/",
+        )
+
+    def current_auth(
+        chalktrace_session: str | None = Cookie(default=None, alias="chalktrace_session"),
+    ) -> AuthContext:
+        if not chalktrace_session:
+            raise HTTPException(status_code=401, detail="Authentication required")
+        context = database.auth_context(chalktrace_session)
+        if context is None:
+            raise HTTPException(status_code=401, detail="Session expired or invalid")
+        return context
+
+    @api.post("/api/v1/auth/register")
+    def register(request: RegisterRequest, response: Response) -> dict[str, Any]:
+        if "@" not in request.email or request.email.startswith("@") or request.email.endswith("@"):
+            raise HTTPException(status_code=422, detail="Enter a valid email address")
+        if bool(request.organization_name) == bool(request.invitation_code):
+            raise HTTPException(
+                status_code=422,
+                detail="Provide either an organization name or an invitation code",
+            )
+        try:
+            encoded = hash_password(request.password)
+            if request.invitation_code:
+                organization_id, user_id = database.create_invited_user(
+                    email=request.email,
+                    display_name=request.display_name,
+                    password_hash=encoded,
+                    code_digest=session_token_digest(request.invitation_code),
+                )
+            else:
+                organization_id, user_id = database.create_owner(
+                    organization_name=request.organization_name or "",
+                    email=request.email,
+                    display_name=request.display_name,
+                    password_hash=encoded,
+                )
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        token = new_session_token()
+        database.create_session(
+            token=token,
+            user_id=user_id,
+            organization_id=organization_id,
+            ttl_hours=settings.session_ttl_hours,
+        )
+        set_session_cookie(response, token)
+        context = database.auth_context(token)
+        if context is None:
+            raise HTTPException(status_code=500, detail="Account session could not be created")
+        return context.model_dump(mode="json")
+
+    @api.post("/api/v1/auth/login")
+    def login(request: LoginRequest, response: Response) -> dict[str, Any]:
+        credentials = database.credentials(request.email)
+        if credentials is None or not verify_password(credentials["password_hash"], request.password):
+            raise HTTPException(status_code=401, detail="Email or password is incorrect")
+        membership = database.first_membership(
+            str(credentials["user_id"]), request.organization_slug
+        )
+        if membership is None:
+            raise HTTPException(status_code=403, detail="This account has no active organization")
+        token = new_session_token()
+        database.create_session(
+            token=token,
+            user_id=str(credentials["user_id"]),
+            organization_id=str(membership["organization_id"]),
+            ttl_hours=settings.session_ttl_hours,
+        )
+        set_session_cookie(response, token)
+        context = database.auth_context(token)
+        if context is None:
+            raise HTTPException(status_code=500, detail="Account session could not be created")
+        return context.model_dump(mode="json")
+
+    @api.post("/api/v1/auth/logout")
+    def logout(
+        response: Response,
+        chalktrace_session: str | None = Cookie(default=None, alias="chalktrace_session"),
+    ) -> dict[str, str]:
+        if chalktrace_session:
+            database.delete_session(chalktrace_session)
+        response.delete_cookie("chalktrace_session", path="/", samesite="strict")
+        return {"status": "signed_out"}
+
+    @api.get("/api/v1/auth/me")
+    def auth_me(context: AuthContext = Depends(current_auth)) -> dict[str, Any]:
+        return context.model_dump(mode="json")
+
+    @api.post("/api/v1/invitations")
+    def create_invitation(
+        request: InvitationCreateRequest,
+        context: AuthContext = Depends(current_auth),
+    ) -> dict[str, Any]:
+        code = new_session_token()[:32]
+        expires_at = datetime.now(timezone.utc) + timedelta(hours=request.expires_in_hours)
+        try:
+            invitation_id = database.create_invitation(
+                context,
+                code_digest=session_token_digest(code),
+                role=request.role,
+                course_id=request.course_id,
+                expires_at=expires_at.isoformat(),
+                max_uses=request.max_uses,
+            )
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        return {
+            "invitation_id": invitation_id,
+            "code": code,
+            "role": request.role,
+            "course_id": request.course_id,
+            "expires_at": expires_at.isoformat(),
+            "max_uses": request.max_uses,
+        }
+
+    @api.post("/api/v1/invitations/accept")
+    def accept_invitation(
+        request: InvitationAcceptRequest,
+        context: AuthContext = Depends(current_auth),
+    ) -> dict[str, str]:
+        try:
+            organization_id = database.accept_invitation(
+                user_id=context.user_id,
+                code_digest=session_token_digest(request.code),
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        return {"status": "accepted", "organization_id": organization_id}
+
+    @api.get("/api/v1/courses")
+    def list_courses(context: AuthContext = Depends(current_auth)) -> list[dict[str, Any]]:
+        return database.list_courses(context)
+
+    @api.post("/api/v1/courses")
+    def create_course(
+        request: CourseCreateRequest,
+        context: AuthContext = Depends(current_auth),
+    ) -> dict[str, Any]:
+        try:
+            return database.create_course(
+                context, title=request.title, description=request.description
+            )
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+    @api.get("/api/v1/courses/{course_id}")
+    def get_course(
+        course_id: str,
+        context: AuthContext = Depends(current_auth),
+    ) -> dict[str, Any]:
+        try:
+            return database.course(context, course_id)
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    @api.get("/api/v1/courses/{course_id}/sources")
+    def course_sources(
+        course_id: str,
+        context: AuthContext = Depends(current_auth),
+    ) -> list[dict[str, Any]]:
+        try:
+            return database.list_sources(context, course_id)
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    @api.post("/api/v1/courses/{course_id}/sources")
+    async def upload_course_source(
+        course_id: str,
+        file: UploadFile = File(...),
+        context: AuthContext = Depends(current_auth),
+    ) -> dict[str, Any]:
+        filename = (file.filename or "course-upload").replace("\\", "/").split("/")[-1]
+        media_type = file.content_type
+        data = await file.read(settings.upload_max_bytes + 1)
+        await file.close()
+        if len(data) > settings.upload_max_bytes:
+            raise HTTPException(status_code=413, detail="The upload exceeds the configured size limit")
+        try:
+            documents = extract_course_upload(
+                filename,
+                data,
+                media_type=media_type,
+                max_unpacked_bytes=min(settings.upload_max_bytes * 4, 100 * 1024 * 1024),
+            )
+            spans = upload_to_source_spans(filename, documents)
+            result = database.add_source_document(
+                context,
+                course_id=course_id,
+                filename=filename,
+                media_type=media_type or "application/octet-stream",
+                content_hash=upload_hash(data),
+                spans=[span.model_dump(mode="json") for span in spans],
+            )
+        except CourseExtractionError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        return {
+            **result,
+            "filename": filename,
+            "resources_extracted": len(documents),
+            "supported_formats": ["pdf", "imscc", "mbz", "zip", "qti/xml", "html", "text"],
+        }
+
+    @api.get("/api/v1/courses/{course_id}/drafts")
+    def course_drafts(
+        course_id: str,
+        context: AuthContext = Depends(current_auth),
+    ) -> list[dict[str, Any]]:
+        try:
+            return database.list_drafts(context, course_id)
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    @api.post("/api/v1/courses/{course_id}/drafts")
+    async def create_course_draft(
+        course_id: str,
+        request: DraftCreateRequest,
+        context: AuthContext = Depends(current_auth),
+    ) -> dict[str, Any]:
+        try:
+            rows = database.source_spans(
+                context,
+                course_id,
+                request.source_span_ids if request.source_span_ids else None,
+            )
+            if request.source_span_ids and len(rows) != len(set(request.source_span_ids)):
+                raise ValueError("One or more selected source spans do not belong to this course")
+            spans = spans_from_rows(rows[:8])
+            if not spans:
+                raise ValueError("Import at least one course source before drafting a lesson")
+            generated = (
+                await openai_lesson(settings, spans)
+                if request.mode == "openai"
+                else template_lesson(spans)
+            )
+            candidate, private_answer = build_candidate(
+                generated,
+                spans,
+                lesson_id=f"lesson_{uuid.uuid4().hex}",
+            )
+            checks = course_checks(
+                candidate,
+                private_answer,
+                spans,
+                root=Path(__file__).resolve().parents[2],
+            )
+            return database.create_draft(
+                context,
+                course_id=course_id,
+                candidate=candidate.model_dump(mode="json"),
+                candidate_hash=candidate_hash(candidate.model_dump(mode="json")),
+                private_answer=private_answer.model_dump(mode="json"),
+                checks=[check.model_dump(mode="json") for check in checks],
+                verification_policy=checks[0].verification_policy or "",
+                model_id=generated.model_id,
+                provider_response_id=generated.provider_response_id,
+            )
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @api.post("/api/v1/courses/{course_id}/drafts/{draft_id}/review")
+    def review_course_draft(
+        course_id: str,
+        draft_id: str,
+        request: DraftReviewRequest,
+        context: AuthContext = Depends(current_auth),
+    ) -> dict[str, Any]:
+        try:
+            draft = database.draft(context, course_id, draft_id, include_private=True)
+            candidate = CourseLessonCandidate.model_validate(draft["candidate"])
+            private_answer = PrivateLessonAnswer.model_validate(draft["private_answer"])
+            span_ids = tuple(binding.span_id for binding in candidate.source_bindings)
+            spans = spans_from_rows(database.source_spans(context, course_id, span_ids))
+            checks = course_checks(
+                candidate,
+                private_answer,
+                spans,
+                root=Path(__file__).resolve().parents[2],
+                educator_approved=True,
+            )
+            return database.approve_draft(
+                context,
+                course_id=course_id,
+                draft_id=draft_id,
+                expected_choice_id=request.expected_choice_id,
+                review_notes=request.notes,
+                checks=[check.model_dump(mode="json") for check in checks],
+            )
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    @api.post("/api/v1/courses/{course_id}/drafts/{draft_id}/publish")
+    def publish_course_draft(
+        course_id: str,
+        draft_id: str,
+        context: AuthContext = Depends(current_auth),
+    ) -> dict[str, Any]:
+        try:
+            database.require_course_role(context, course_id, {"owner"})
+            draft = database.draft(context, course_id, draft_id, include_private=True)
+            candidate = CourseLessonCandidate.model_validate(draft["candidate"])
+            private_answer = PrivateLessonAnswer.model_validate(draft["private_answer"])
+            span_ids = tuple(binding.span_id for binding in candidate.source_bindings)
+            spans = spans_from_rows(database.source_spans(context, course_id, span_ids))
+            checks = course_checks(
+                candidate,
+                private_answer,
+                spans,
+                root=Path(__file__).resolve().parents[2],
+                educator_approved=draft["status"] == "approved",
+            )
+            decision = publishable_decision(candidate, checks)
+            if not decision.publishable:
+                raise ValueError(f"Publication gate rejected the exact candidate: {decision.code}")
+            proof = create_course_proof(
+                candidate=candidate,
+                checks=checks,
+                sources=spans,
+                private_key=signer.private_key,
+                key_id=signer.key_id,
+                model_id=draft.get("model_id"),
+                provider_response_id=draft.get("provider_response_id"),
+            )
+            return database.publish_draft(
+                context,
+                course_id=course_id,
+                draft_id=draft_id,
+                candidate=candidate.model_dump(mode="json"),
+                object_hash=decision.object_hash,
+                proof=proof.model_dump(mode="json"),
+            )
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    @api.get("/api/v1/courses/{course_id}/lessons")
+    def course_lessons(
+        course_id: str,
+        context: AuthContext = Depends(current_auth),
+    ) -> list[dict[str, Any]]:
+        try:
+            return database.list_published(context, course_id)
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    @api.get("/api/v1/courses/{course_id}/lessons/{lesson_id}/verify")
+    def verify_published_course_lesson(
+        course_id: str,
+        lesson_id: str,
+        context: AuthContext = Depends(current_auth),
+    ) -> dict[str, Any]:
+        try:
+            lesson = database.published_lesson(context, course_id, lesson_id)
+            candidate = CourseLessonCandidate.model_validate(lesson["candidate"])
+            card = ProofCard.model_validate(lesson["proof_card"])
+            valid = verify_course_proof(
+                card=card,
+                candidate=candidate,
+                trusted_public_key=signer.public_key,
+            )
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        return {
+            "valid": valid,
+            "object_hash": card.object_hash,
+            "proof_id": card.proof_id,
+            "key_id": card.attestation.key_id if card.attestation else None,
+        }
+
+    @api.post("/api/v1/courses/{course_id}/lessons/{lesson_id}/attempts")
+    def submit_published_attempt(
+        course_id: str,
+        lesson_id: str,
+        request: PublishedAttemptRequest,
+        context: AuthContext = Depends(current_auth),
+    ) -> dict[str, Any]:
+        try:
+            lesson = database.published_lesson(context, course_id, lesson_id)
+            candidate = CourseLessonCandidate.model_validate(lesson["candidate"])
+            if request.choice_id not in {choice.choice_id for choice in candidate.choices}:
+                raise ValueError("Choice does not belong to this lesson")
+            private_answer = database.private_answer_for_published(context, course_id, lesson_id)
+            correct = request.choice_id == private_answer["correct_choice_id"]
+            database.record_attempt(
+                context,
+                published_lesson_id=lesson_id,
+                submitted_choice_id=request.choice_id,
+                correct=correct,
+            )
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        return {
+            "correct": correct,
+            "feedback": (
+                "Your selection is directly supported by the cited course evidence."
+                if correct
+                else "That selection is not the source-bound answer. Compare the choices with the cited evidence and try again."
+            ),
+        }
+
+    @api.post("/api/v1/courses/{course_id}/lessons/{lesson_id}/challenges")
+    def challenge_published_lesson(
+        course_id: str,
+        lesson_id: str,
+        request: ProductChallengeRequest,
+        context: AuthContext = Depends(current_auth),
+    ) -> dict[str, Any]:
+        try:
+            return database.create_challenge(
+                context,
+                course_id=course_id,
+                target_id=lesson_id,
+                reason_digest=candidate_hash(request.reason.strip()),
+                reason_text=request.reason,
+            )
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    @api.get("/api/v1/courses/{course_id}/challenges")
+    def course_challenges(
+        course_id: str,
+        context: AuthContext = Depends(current_auth),
+    ) -> list[dict[str, Any]]:
+        try:
+            return database.list_challenges(context, course_id)
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    @api.post("/api/v1/courses/{course_id}/challenges/{challenge_id}/resolve")
+    def resolve_course_challenge(
+        course_id: str,
+        challenge_id: str,
+        request: ChallengeResolutionRequest,
+        context: AuthContext = Depends(current_auth),
+    ) -> dict[str, Any]:
+        try:
+            return database.resolve_challenge(
+                context,
+                course_id=course_id,
+                challenge_id=challenge_id,
+                outcome=request.outcome,
+                resolution=request.resolution,
+            )
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
 
     @api.get("/health")
     def health() -> dict[str, Any]:

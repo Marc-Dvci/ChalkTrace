@@ -15,7 +15,7 @@ from chalktrace.models.contracts import ArtifactDiagnostic
 client = TestClient(create_app())
 api_app_module = importlib.import_module("chalktrace.api.app")
 sample_module = importlib.import_module("chalktrace.sample")
-SESSION = "judge_test_123456"
+SESSION = "product_test_123456"
 ITEM = "item_motion_sign_accepted_v3"
 
 
@@ -141,28 +141,28 @@ def test_mcp_endpoint_is_disabled_by_default() -> None:
     assert response.json()["detail"] == "MCP is disabled"
 
 
-def test_enabled_judge_mcp_requires_its_exact_token(monkeypatch) -> None:
+def test_enabled_production_mcp_requires_its_exact_token(monkeypatch) -> None:
     monkeypatch.setattr(
         api_app_module,
         "get_settings",
-        lambda: Settings(environment="judge", mcp_enabled=True, mcp_token="judge-mcp-token"),
+        lambda: Settings(environment="production", mcp_enabled=True, mcp_token="product-mcp-token"),
     )
     guarded = TestClient(create_app())
     assert guarded.get("/mcp", follow_redirects=False).status_code == 403
     allowed = guarded.get(
         "/mcp",
-        headers={"X-ChalkTrace-MCP-Token": "judge-mcp-token"},
+        headers={"X-ChalkTrace-MCP-Token": "product-mcp-token"},
         follow_redirects=False,
     )
     assert allowed.status_code == 307
     assert allowed.headers["location"] == "/mcp/"
 
 
-def test_enabled_judge_mcp_fails_closed_without_token(monkeypatch) -> None:
+def test_enabled_production_mcp_fails_closed_without_token(monkeypatch) -> None:
     monkeypatch.setattr(
         api_app_module,
         "get_settings",
-        lambda: Settings(environment="judge", mcp_enabled=True, mcp_token=None),
+        lambda: Settings(environment="production", mcp_enabled=True, mcp_token=None),
     )
     with pytest.raises(RuntimeError, match="CHALKTRACE_MCP_TOKEN"):
         create_app()
@@ -257,7 +257,7 @@ def test_wrong_answer_maps_misconception_without_revealing_key() -> None:
 
 
 def test_worked_solution_does_not_inflate_twin() -> None:
-    session = "judge_assisted_123456"
+    session = "product_assisted_123456"
     client.post("/api/v1/demo/reset", json={"session_id": session})
     for _ in range(4):
         response = client.post(
@@ -289,7 +289,7 @@ def test_hint_state_cannot_skip() -> None:
 
 
 def test_challenge_can_withdraw_unsupported_assessment_claim() -> None:
-    session = "judge_withdrawal_123456"
+    session = "product_withdrawal_123456"
     response = client.post(
         "/api/v1/challenges",
         json={
@@ -337,7 +337,7 @@ def test_challenge_can_withdraw_unsupported_assessment_claim() -> None:
 
 
 def test_unrelated_challenge_escalates_without_mutating_session() -> None:
-    session = "judge_escalation_123456"
+    session = "product_escalation_123456"
     response = client.post(
         "/api/v1/challenges",
         json={
@@ -357,7 +357,7 @@ def test_unrelated_challenge_escalates_without_mutating_session() -> None:
 def test_visible_decision_trace_matches_signed_decision_card() -> None:
     response = client.post(
         "/api/v1/attempts",
-        json={"session_id": "judge_consistency_123", "item_id": ITEM, "choice_id": "c_slow"},
+        json={"session_id": "product_consistency_123", "item_id": ITEM, "choice_id": "c_slow"},
     )
     assert response.status_code == 200
     body = response.json()
@@ -426,7 +426,7 @@ def test_every_released_lesson_ships_its_own_verified_proof() -> None:
 
 
 def test_each_lesson_grades_and_diagnoses_on_its_own_item() -> None:
-    session = "judge_lessons_123456"
+    session = "product_lessons_123456"
     cases = (
         ("item_graph_transfer_accepted_v1", "c_backward", "mis_graph_read_as_position"),
         ("item_accel_definition_accepted_v1", "c_pos_two", "mis_speeding_up_means_positive_accel"),
@@ -457,7 +457,7 @@ def test_a_lesson_cannot_be_graded_with_another_lessons_choice() -> None:
 
 
 def test_hint_ladders_are_independent_per_lesson() -> None:
-    session = "judge_ladders_123456"
+    session = "product_ladders_123456"
     client.post("/api/v1/demo/reset", json={"session_id": session})
     first = client.post(
         "/api/v1/hints/next", json={"session_id": session, "item_id": ITEM}
@@ -477,7 +477,7 @@ def test_any_released_lesson_can_be_challenged_and_is_upheld_on_current_evidence
     response = client.post(
         "/api/v1/challenges",
         json={
-            "session_id": "judge_lesson_challenge_1",
+            "session_id": "product_lesson_challenge_1",
             "target_id": "item_accel_definition_accepted_v1",
             "reason": "The cited source may not support this computation.",
         },

@@ -125,17 +125,17 @@
       "code": "automated_accessibility_contract_passed",
       "summary": "JSDOM contracts cover landmarks, keyboard paths, focus, and status announcements; the release Chromium script checks core interactions, accessible control names, and horizontal overflow at 390 px and 320 px.",
       "evidence_refs": [
-        "repo:apps/web/src/App.tsx#sha256:94606c70035d03bc1d12faf61bfc660964697f3f5227d921d29da41648ae881c",
-        "repo:apps/web/src/styles.css#sha256:24608dfad3e0c107e47b59e4007724d39851be7408fe26ccb35c95c5e47523a9",
+        "repo:apps/web/src/App.tsx#sha256:4c5d403b6352bfa259e5e21f99b9f01d8500cca116a5001bd5eb38e9b3ea5741",
+        "repo:apps/web/src/styles.css#sha256:a248916e010a8a6016409f76337a40a410963b25346cf2eca5ff5a84aeecae33",
         "repo:apps/web/index.html#sha256:af1ddf4b4c706c7b1be7f0fce3afd752b772df16962307046f24fe0e7364fc97",
-        "repo:apps/web/src/App.test.tsx#sha256:f81aecb29c2309cbc262d33bdd79d572deac711c723a731720bf57ea36be74d1",
-        "repo:scripts/browser_layout_audit.mjs#sha256:f7c4ce9d435df03da3f0841810d3a561861b36836e7c546459b9b1b4634b82a8"
+        "repo:apps/web/src/App.test.tsx#sha256:68a79eec5285298961b85d42cd34da456b40b709b0757f80d89ddc123ea94193",
+        "repo:scripts/browser_layout_audit.mjs#sha256:e678172a052edb868bf653fb404cc982ca92c941cd9efea16463b86b87ecb6ed"
       ],
       "candidate_hash": "sha256:79c3c66b039aae79e7d19b52576a88bf089be3d097e6986cce53f2d34a27335f",
       "verification_policy": "verification.education.high.v2",
       "verifier_id": "chalktrace.verifier.accessibility",
       "verifier_version": "2026.07.15",
-      "evidence_hash": "sha256:d3d36a836bf7cd9c0b63995bf6769b86286a9668c997154a0d45031ae6187aca"
+      "evidence_hash": "sha256:1ae8ea0a2ae81e12313aecdd05644066f227869e0ac928b78699d0485e86f6e3"
     },
     {
       "name": "sandbox",
@@ -143,14 +143,14 @@
       "code": "constrained_browser_runtime",
       "summary": "The code-native runtime uses a same-origin CSP, no generated-script execution, and an explicit offline API allowlist.",
       "evidence_refs": [
-        "repo:chalktrace/api/app.py#sha256:627a88a2dec505e5381dcd657a2f0a86075332e5a6918652da711bb376091a96",
+        "repo:chalktrace/api/app.py#sha256:068db4e5df954756eee75111a3396f00682b265a4baa36f0e97885df1dd798cb",
         "repo:apps/web/public/sw.js#sha256:96c26fda58310a051f4d5e438da2a07fc5d9801d7495fdee10412eb3257a2145"
       ],
       "candidate_hash": "sha256:79c3c66b039aae79e7d19b52576a88bf089be3d097e6986cce53f2d34a27335f",
       "verification_policy": "verification.education.high.v2",
       "verifier_id": "chalktrace.verifier.sandbox",
       "verifier_version": "2026.07.15",
-      "evidence_hash": "sha256:bbf9c30ba5f42364e95e76c2ed89d6a7ec705044bff8413a737bad6e4a9d5008"
+      "evidence_hash": "sha256:65f9f481f170670b472223448738c088cfbd0e068b7ab426f8ec8524855a95e7"
     }
   ],
   "model_ids": [],
@@ -160,8 +160,8 @@
   "created_at": "2026-07-14T12:00:00Z",
   "attestation": {
     "algorithm": "ed25519",
-    "key_id": "chalktrace-build-week-2026-07",
-    "public_key": "1bYDNeYrtrHvkeq8/1holk18ruxPmHcjOb4o9239gkg=",
-    "signature": "W1QRkD1Pko9spN8VhEP9+rYJX1pObl+VsxmRHtctSdsLOB+MQdw58nqukFK/4zk1/UYzSP5uO9J5KTWhy/yMDA=="
+    "key_id": "chalktrace-product-sample-2026-07",
+    "public_key": "wUaj4ySHrq0WZBeBwP/IrAbK2TNKzHN5BFbn+Fdy1aM=",
+    "signature": "zYjd6E+H+HcYQxeZqNLOcH7hIiaT9eK7kb5OoOlC6qkY9bva20iE8EptYVQiLxBk4LZ6XM03JAKPyjyBglcnDw=="
   }
 }

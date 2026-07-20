@@ -1,309 +1,309 @@
 {
-  "lesson_accel_definition": {
-    "attestation": {
-      "algorithm": "ed25519",
-      "key_id": "chalktrace-build-week-2026-07",
-      "public_key": "1bYDNeYrtrHvkeq8/1holk18ruxPmHcjOb4o9239gkg=",
-      "signature": "fLDxoM7V2TwYFzdDPVv7vvKtBzUB4/1dlE9XqeGUW5ftA4LRM7oeZCWr3p0Uh7KL18+QrJWYNY9Q+eaMo09VCA=="
-    },
-    "checks": [
-      {
-        "candidate_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
-        "code": "schema_valid",
-        "evidence_hash": "sha256:bd1d1cddf4a029f5c1f4c4eb6508067479384227371be58b39ac51d7c45ff31a",
-        "evidence_refs": [
-          "repo:chalktrace/contracts/models.py#sha256:fcd4863dcf5ab57663c334511cd9cbbe7353121f23adbaff10eebfd7500a8397",
-          "candidate:sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c"
-        ],
-        "name": "schema",
-        "status": "pass",
-        "summary": "The exact item validates against the public contract and the artifact has every required field.",
-        "verification_policy": "verification.education.high.v2",
-        "verifier_id": "chalktrace.verifier.schema",
-        "verifier_version": "2026.07.15"
-      },
-      {
-        "candidate_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
-        "code": "exact_source_support",
-        "evidence_hash": "sha256:544299f2c24f37bbdee0ac789264e1750f5dedc4230341c701e8af0adc04bef2",
-        "evidence_refs": [
-          "source:src_lecture_03_p4#sha256:34d8c60587db8150cf27924693d119d86fdb6dc0e7b90e1a72c5caf187308f95",
-          "source:src_notes_sign_table#sha256:4be313a0a7f5a637bf16020be95e4b28eb75a6df4fbb1c41fdc4912cd525308e",
-          "source:src_quiz_feedback_02#sha256:254d9d743f079bf3ac0e99f390e3f40d8c98890155f7ee0594316d825dc5a858",
-          "source:nasa_bga_newton_accel_def#sha256:b9c89e38c53ddff849fca347253edab43dc8ae0928563c9f32e15ae7f1241a7a",
-          "source:nasa_bga_newton_vectors#sha256:528ac93eb1142b9055e93ce70392527cd62ccb0f7fda39a60f022d00400c7967"
-        ],
-        "name": "source_support",
-        "status": "pass",
-        "summary": "Every cited claim resolves to a content-addressed course region, including the public-domain NASA instructional regions.",
-        "verification_policy": "verification.education.high.v2",
-        "verifier_id": "chalktrace.verifier.source_support",
-        "verifier_version": "2026.07.15"
-      },
-      {
-        "candidate_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
-        "code": "physics_cases_pass",
-        "evidence_hash": "sha256:6174a85dcfafd683e4a882aa98f1550786fe04360a2a0b50342ac58c6ffebc7d",
-        "evidence_refs": [
-          "physics-motion-properties.v1",
-          "repo:chalktrace/domain/physics.py#sha256:5365668c03b2388b003faaa5895f894bcf9dffa30aae7528948bf10ba9b60627",
-          "repo:tests/unit/test_physics_domain.py#sha256:d63e9d51fedd70b23ba06bd5fcaacc9805ba01b3a7cdc40e67f4e5ceb72a6a3a",
-          "repo:apps/web/src/motion.ts#sha256:7bb1dac56bdefa852e9f1c3a792b0eb673dce705c0606d29d33142d3828e24ce",
-          "repo:apps/web/src/motion.test.ts#sha256:868c013df59d419cd412c91d2819668a70e4ab15779e178a61b5135b3ca1dc9a"
-        ],
-        "name": "executable_correctness",
-        "status": "pass",
-        "summary": "2,048 generated sign and pre-reversal boundary cases passed.",
-        "verification_policy": "verification.education.high.v2",
-        "verifier_id": "chalktrace.verifier.executable_correctness",
-        "verifier_version": "2026.07.15"
-      },
-      {
-        "candidate_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
-        "code": "single_answer_under_stated_horizon",
-        "evidence_hash": "sha256:0aee0e956afb346d4d5b769433f7797c951bc02bd22dfcd469fc744ad714f7be",
-        "evidence_refs": [
-          "candidate:sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
-          "oracle:delta-v-over-delta-t-v1"
-        ],
-        "name": "adversarial_solve",
-        "status": "pass",
-        "summary": "The private oracle finds one accepted answer and no conflicting description within the stated horizon.",
-        "verification_policy": "verification.education.high.v2",
-        "verifier_id": "chalktrace.verifier.adversarial_solve",
-        "verifier_version": "2026.07.15"
-      },
-      {
-        "candidate_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
-        "code": "no_early_answer",
-        "evidence_hash": "sha256:f8312172e237d1e85478c7a609d2fc8d1f0045174daf9b0f9254caad475777b9",
-        "evidence_refs": [
-          "repo:chalktrace/sample.py#sha256:5055446bb301cdad23f83d97c7ed53a85235eed1c3edc6ecbf0c5665cf3fbbcc"
-        ],
-        "name": "hint_leakage",
-        "status": "pass",
-        "summary": "The first three help stages teach a comparison procedure without asserting this item\u2019s answer.",
-        "verification_policy": "verification.education.high.v2",
-        "verifier_id": "chalktrace.verifier.hint_leakage",
-        "verifier_version": "2026.07.15"
-      },
-      {
-        "candidate_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
-        "code": "automated_accessibility_contract_passed",
-        "evidence_hash": "sha256:71ea2f79ef1e18349fa9fdeb32633c2e9721f43c97c6c03f76a98232c1fbbc0e",
-        "evidence_refs": [
-          "repo:apps/web/src/App.tsx#sha256:94606c70035d03bc1d12faf61bfc660964697f3f5227d921d29da41648ae881c",
-          "repo:apps/web/src/styles.css#sha256:24608dfad3e0c107e47b59e4007724d39851be7408fe26ccb35c95c5e47523a9",
-          "repo:apps/web/index.html#sha256:af1ddf4b4c706c7b1be7f0fce3afd752b772df16962307046f24fe0e7364fc97",
-          "repo:apps/web/src/App.test.tsx#sha256:f81aecb29c2309cbc262d33bdd79d572deac711c723a731720bf57ea36be74d1",
-          "repo:scripts/browser_layout_audit.mjs#sha256:f7c4ce9d435df03da3f0841810d3a561861b36836e7c546459b9b1b4634b82a8"
-        ],
-        "name": "accessibility",
-        "status": "pass",
-        "summary": "JSDOM contracts cover landmarks, keyboard paths, focus, and status announcements; the release Chromium script checks core interactions, accessible control names, and horizontal overflow at 390 px and 320 px.",
-        "verification_policy": "verification.education.high.v2",
-        "verifier_id": "chalktrace.verifier.accessibility",
-        "verifier_version": "2026.07.15"
-      },
-      {
-        "candidate_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
-        "code": "constrained_browser_runtime",
-        "evidence_hash": "sha256:2e1af89947aeaee002fbff08d8825e44f234cde3dccc53257480196279db671f",
-        "evidence_refs": [
-          "repo:chalktrace/api/app.py#sha256:627a88a2dec505e5381dcd657a2f0a86075332e5a6918652da711bb376091a96",
-          "repo:apps/web/public/sw.js#sha256:96c26fda58310a051f4d5e438da2a07fc5d9801d7495fdee10412eb3257a2145"
-        ],
-        "name": "sandbox",
-        "status": "pass",
-        "summary": "The code-native runtime uses a same-origin CSP, no generated-script execution, and an explicit offline API allowlist.",
-        "verification_policy": "verification.education.high.v2",
-        "verifier_id": "chalktrace.verifier.sandbox",
-        "verifier_version": "2026.07.15"
-      }
-    ],
-    "claim_ids": [
-      "claim_delta_v_over_delta_t",
-      "claim_sign_records_direction"
-    ],
-    "created_at": "2026-07-14T12:00:00Z",
-    "model_ids": [],
-    "model_lineage_status": "declared_fixture",
-    "object_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
-    "object_type": "learning_object",
-    "prompt_hashes": [],
-    "proof_id": "proof_accel_definition_v1",
-    "provider_response_ids": [],
+  "lesson_graph_transfer": {
     "schema_version": "proof-card.v1",
+    "proof_id": "proof_graph_transfer_v1",
+    "object_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
+    "object_type": "learning_object",
+    "source_span_ids": [
+      "src_lecture_03_p4",
+      "nasa_bga_newton_vectors"
+    ],
     "source_bindings": [
       {
-        "content_hash": "sha256:b9c89e38c53ddff849fca347253edab43dc8ae0928563c9f32e15ae7f1241a7a",
-        "span_id": "nasa_bga_newton_accel_def"
+        "span_id": "src_lecture_03_p4",
+        "content_hash": "sha256:34d8c60587db8150cf27924693d119d86fdb6dc0e7b90e1a72c5caf187308f95"
       },
       {
-        "content_hash": "sha256:528ac93eb1142b9055e93ce70392527cd62ccb0f7fda39a60f022d00400c7967",
-        "span_id": "nasa_bga_newton_vectors"
-      },
-      {
-        "content_hash": "sha256:34d8c60587db8150cf27924693d119d86fdb6dc0e7b90e1a72c5caf187308f95",
-        "span_id": "src_lecture_03_p4"
-      }
-    ],
-    "source_span_ids": [
-      "nasa_bga_newton_accel_def",
-      "nasa_bga_newton_vectors",
-      "src_lecture_03_p4"
-    ],
-    "verification_policy": "verification.education.high.v2"
-  },
-  "lesson_graph_transfer": {
-    "attestation": {
-      "algorithm": "ed25519",
-      "key_id": "chalktrace-build-week-2026-07",
-      "public_key": "1bYDNeYrtrHvkeq8/1holk18ruxPmHcjOb4o9239gkg=",
-      "signature": "yuwvG0VrhzhBikVvKUqDnLAZgxh0ajMaXsb2+5SpW2vGhI00qF93jEP6pZzFfJs6sd4GTpOFhw1AuQoT9h2hDw=="
-    },
-    "checks": [
-      {
-        "candidate_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
-        "code": "schema_valid",
-        "evidence_hash": "sha256:f13e588caa258a6949fa8c3b303b2685916b540932912aa8f22366d523ee13a9",
-        "evidence_refs": [
-          "repo:chalktrace/contracts/models.py#sha256:fcd4863dcf5ab57663c334511cd9cbbe7353121f23adbaff10eebfd7500a8397",
-          "candidate:sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70"
-        ],
-        "name": "schema",
-        "status": "pass",
-        "summary": "The exact item validates against the public contract and the artifact has every required field.",
-        "verification_policy": "verification.education.high.v2",
-        "verifier_id": "chalktrace.verifier.schema",
-        "verifier_version": "2026.07.15"
-      },
-      {
-        "candidate_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
-        "code": "exact_source_support",
-        "evidence_hash": "sha256:9b29f91a70cebfc1abee5b788bf29d54442c0e8799728c066feb6e5e2a79b289",
-        "evidence_refs": [
-          "source:src_lecture_03_p4#sha256:34d8c60587db8150cf27924693d119d86fdb6dc0e7b90e1a72c5caf187308f95",
-          "source:src_notes_sign_table#sha256:4be313a0a7f5a637bf16020be95e4b28eb75a6df4fbb1c41fdc4912cd525308e",
-          "source:src_quiz_feedback_02#sha256:254d9d743f079bf3ac0e99f390e3f40d8c98890155f7ee0594316d825dc5a858",
-          "source:nasa_bga_newton_accel_def#sha256:b9c89e38c53ddff849fca347253edab43dc8ae0928563c9f32e15ae7f1241a7a",
-          "source:nasa_bga_newton_vectors#sha256:528ac93eb1142b9055e93ce70392527cd62ccb0f7fda39a60f022d00400c7967"
-        ],
-        "name": "source_support",
-        "status": "pass",
-        "summary": "Every cited claim resolves to a content-addressed course region, including the public-domain NASA instructional regions.",
-        "verification_policy": "verification.education.high.v2",
-        "verifier_id": "chalktrace.verifier.source_support",
-        "verifier_version": "2026.07.15"
-      },
-      {
-        "candidate_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
-        "code": "physics_cases_pass",
-        "evidence_hash": "sha256:aa1da989f5a79ed588165146f59d3d9916830fe200fbcf37809f1ab280910975",
-        "evidence_refs": [
-          "physics-motion-properties.v1",
-          "repo:chalktrace/domain/physics.py#sha256:5365668c03b2388b003faaa5895f894bcf9dffa30aae7528948bf10ba9b60627",
-          "repo:tests/unit/test_physics_domain.py#sha256:d63e9d51fedd70b23ba06bd5fcaacc9805ba01b3a7cdc40e67f4e5ceb72a6a3a",
-          "repo:apps/web/src/motion.ts#sha256:7bb1dac56bdefa852e9f1c3a792b0eb673dce705c0606d29d33142d3828e24ce",
-          "repo:apps/web/src/motion.test.ts#sha256:868c013df59d419cd412c91d2819668a70e4ab15779e178a61b5135b3ca1dc9a"
-        ],
-        "name": "executable_correctness",
-        "status": "pass",
-        "summary": "2,048 generated sign and pre-reversal boundary cases passed.",
-        "verification_policy": "verification.education.high.v2",
-        "verifier_id": "chalktrace.verifier.executable_correctness",
-        "verifier_version": "2026.07.15"
-      },
-      {
-        "candidate_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
-        "code": "single_answer_under_stated_horizon",
-        "evidence_hash": "sha256:c9a0f59041a19fa10cefc7cbe1a2f2988aac69726d629a57778a8bf2fb904b8c",
-        "evidence_refs": [
-          "candidate:sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
-          "oracle:velocity-graph-window-v1"
-        ],
-        "name": "adversarial_solve",
-        "status": "pass",
-        "summary": "The private oracle finds one accepted answer and no conflicting description within the stated horizon.",
-        "verification_policy": "verification.education.high.v2",
-        "verifier_id": "chalktrace.verifier.adversarial_solve",
-        "verifier_version": "2026.07.15"
-      },
-      {
-        "candidate_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
-        "code": "no_early_answer",
-        "evidence_hash": "sha256:fcbad89b78e19b91b79fb0ce37ebbe60972cbc1ed3df124c202a4120da3c1145",
-        "evidence_refs": [
-          "repo:chalktrace/sample.py#sha256:5055446bb301cdad23f83d97c7ed53a85235eed1c3edc6ecbf0c5665cf3fbbcc"
-        ],
-        "name": "hint_leakage",
-        "status": "pass",
-        "summary": "The first three help stages teach a comparison procedure without asserting this item\u2019s answer.",
-        "verification_policy": "verification.education.high.v2",
-        "verifier_id": "chalktrace.verifier.hint_leakage",
-        "verifier_version": "2026.07.15"
-      },
-      {
-        "candidate_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
-        "code": "automated_accessibility_contract_passed",
-        "evidence_hash": "sha256:eddc63d84e328f642b89365beb5124b378d9c8afad972f5fb6a036a6995f9e54",
-        "evidence_refs": [
-          "repo:apps/web/src/App.tsx#sha256:94606c70035d03bc1d12faf61bfc660964697f3f5227d921d29da41648ae881c",
-          "repo:apps/web/src/styles.css#sha256:24608dfad3e0c107e47b59e4007724d39851be7408fe26ccb35c95c5e47523a9",
-          "repo:apps/web/index.html#sha256:af1ddf4b4c706c7b1be7f0fce3afd752b772df16962307046f24fe0e7364fc97",
-          "repo:apps/web/src/App.test.tsx#sha256:f81aecb29c2309cbc262d33bdd79d572deac711c723a731720bf57ea36be74d1",
-          "repo:scripts/browser_layout_audit.mjs#sha256:f7c4ce9d435df03da3f0841810d3a561861b36836e7c546459b9b1b4634b82a8"
-        ],
-        "name": "accessibility",
-        "status": "pass",
-        "summary": "JSDOM contracts cover landmarks, keyboard paths, focus, and status announcements; the release Chromium script checks core interactions, accessible control names, and horizontal overflow at 390 px and 320 px.",
-        "verification_policy": "verification.education.high.v2",
-        "verifier_id": "chalktrace.verifier.accessibility",
-        "verifier_version": "2026.07.15"
-      },
-      {
-        "candidate_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
-        "code": "constrained_browser_runtime",
-        "evidence_hash": "sha256:449f2e9d1739a598ca94f193f39155b5c573439a0994173803814a6bd4085854",
-        "evidence_refs": [
-          "repo:chalktrace/api/app.py#sha256:627a88a2dec505e5381dcd657a2f0a86075332e5a6918652da711bb376091a96",
-          "repo:apps/web/public/sw.js#sha256:96c26fda58310a051f4d5e438da2a07fc5d9801d7495fdee10412eb3257a2145"
-        ],
-        "name": "sandbox",
-        "status": "pass",
-        "summary": "The code-native runtime uses a same-origin CSP, no generated-script execution, and an explicit offline API allowlist.",
-        "verification_policy": "verification.education.high.v2",
-        "verifier_id": "chalktrace.verifier.sandbox",
-        "verifier_version": "2026.07.15"
+        "span_id": "nasa_bga_newton_vectors",
+        "content_hash": "sha256:528ac93eb1142b9055e93ce70392527cd62ccb0f7fda39a60f022d00400c7967"
       }
     ],
     "claim_ids": [
       "claim_graph_value_gives_direction",
       "claim_no_reversal_in_window"
     ],
-    "created_at": "2026-07-14T12:00:00Z",
-    "model_ids": [],
-    "model_lineage_status": "declared_fixture",
-    "object_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
-    "object_type": "learning_object",
-    "prompt_hashes": [],
-    "proof_id": "proof_graph_transfer_v1",
-    "provider_response_ids": [],
-    "schema_version": "proof-card.v1",
-    "source_bindings": [
+    "verification_policy": "verification.education.high.v2",
+    "checks": [
       {
-        "content_hash": "sha256:34d8c60587db8150cf27924693d119d86fdb6dc0e7b90e1a72c5caf187308f95",
-        "span_id": "src_lecture_03_p4"
+        "name": "schema",
+        "status": "pass",
+        "code": "schema_valid",
+        "summary": "The exact item validates against the public contract and the artifact has every required field.",
+        "evidence_refs": [
+          "repo:chalktrace/contracts/models.py#sha256:fcd4863dcf5ab57663c334511cd9cbbe7353121f23adbaff10eebfd7500a8397",
+          "candidate:sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70"
+        ],
+        "candidate_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
+        "verification_policy": "verification.education.high.v2",
+        "verifier_id": "chalktrace.verifier.schema",
+        "verifier_version": "2026.07.15",
+        "evidence_hash": "sha256:f13e588caa258a6949fa8c3b303b2685916b540932912aa8f22366d523ee13a9"
       },
       {
-        "content_hash": "sha256:528ac93eb1142b9055e93ce70392527cd62ccb0f7fda39a60f022d00400c7967",
-        "span_id": "nasa_bga_newton_vectors"
+        "name": "source_support",
+        "status": "pass",
+        "code": "exact_source_support",
+        "summary": "Every cited claim resolves to a content-addressed course region, including the public-domain NASA instructional regions.",
+        "evidence_refs": [
+          "source:src_lecture_03_p4#sha256:34d8c60587db8150cf27924693d119d86fdb6dc0e7b90e1a72c5caf187308f95",
+          "source:src_notes_sign_table#sha256:4be313a0a7f5a637bf16020be95e4b28eb75a6df4fbb1c41fdc4912cd525308e",
+          "source:src_quiz_feedback_02#sha256:254d9d743f079bf3ac0e99f390e3f40d8c98890155f7ee0594316d825dc5a858",
+          "source:nasa_bga_newton_accel_def#sha256:b9c89e38c53ddff849fca347253edab43dc8ae0928563c9f32e15ae7f1241a7a",
+          "source:nasa_bga_newton_vectors#sha256:528ac93eb1142b9055e93ce70392527cd62ccb0f7fda39a60f022d00400c7967"
+        ],
+        "candidate_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
+        "verification_policy": "verification.education.high.v2",
+        "verifier_id": "chalktrace.verifier.source_support",
+        "verifier_version": "2026.07.15",
+        "evidence_hash": "sha256:9b29f91a70cebfc1abee5b788bf29d54442c0e8799728c066feb6e5e2a79b289"
+      },
+      {
+        "name": "executable_correctness",
+        "status": "pass",
+        "code": "physics_cases_pass",
+        "summary": "2,048 generated sign and pre-reversal boundary cases passed.",
+        "evidence_refs": [
+          "physics-motion-properties.v1",
+          "repo:chalktrace/domain/physics.py#sha256:5365668c03b2388b003faaa5895f894bcf9dffa30aae7528948bf10ba9b60627",
+          "repo:tests/unit/test_physics_domain.py#sha256:d63e9d51fedd70b23ba06bd5fcaacc9805ba01b3a7cdc40e67f4e5ceb72a6a3a",
+          "repo:apps/web/src/motion.ts#sha256:7bb1dac56bdefa852e9f1c3a792b0eb673dce705c0606d29d33142d3828e24ce",
+          "repo:apps/web/src/motion.test.ts#sha256:868c013df59d419cd412c91d2819668a70e4ab15779e178a61b5135b3ca1dc9a"
+        ],
+        "candidate_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
+        "verification_policy": "verification.education.high.v2",
+        "verifier_id": "chalktrace.verifier.executable_correctness",
+        "verifier_version": "2026.07.15",
+        "evidence_hash": "sha256:aa1da989f5a79ed588165146f59d3d9916830fe200fbcf37809f1ab280910975"
+      },
+      {
+        "name": "adversarial_solve",
+        "status": "pass",
+        "code": "single_answer_under_stated_horizon",
+        "summary": "The private oracle finds one accepted answer and no conflicting description within the stated horizon.",
+        "evidence_refs": [
+          "candidate:sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
+          "oracle:velocity-graph-window-v1"
+        ],
+        "candidate_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
+        "verification_policy": "verification.education.high.v2",
+        "verifier_id": "chalktrace.verifier.adversarial_solve",
+        "verifier_version": "2026.07.15",
+        "evidence_hash": "sha256:c9a0f59041a19fa10cefc7cbe1a2f2988aac69726d629a57778a8bf2fb904b8c"
+      },
+      {
+        "name": "hint_leakage",
+        "status": "pass",
+        "code": "no_early_answer",
+        "summary": "The first three help stages teach a comparison procedure without asserting this item’s answer.",
+        "evidence_refs": [
+          "repo:chalktrace/sample.py#sha256:5055446bb301cdad23f83d97c7ed53a85235eed1c3edc6ecbf0c5665cf3fbbcc"
+        ],
+        "candidate_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
+        "verification_policy": "verification.education.high.v2",
+        "verifier_id": "chalktrace.verifier.hint_leakage",
+        "verifier_version": "2026.07.15",
+        "evidence_hash": "sha256:fcbad89b78e19b91b79fb0ce37ebbe60972cbc1ed3df124c202a4120da3c1145"
+      },
+      {
+        "name": "accessibility",
+        "status": "pass",
+        "code": "automated_accessibility_contract_passed",
+        "summary": "JSDOM contracts cover landmarks, keyboard paths, focus, and status announcements; the release Chromium script checks core interactions, accessible control names, and horizontal overflow at 390 px and 320 px.",
+        "evidence_refs": [
+          "repo:apps/web/src/App.tsx#sha256:4c5d403b6352bfa259e5e21f99b9f01d8500cca116a5001bd5eb38e9b3ea5741",
+          "repo:apps/web/src/styles.css#sha256:a248916e010a8a6016409f76337a40a410963b25346cf2eca5ff5a84aeecae33",
+          "repo:apps/web/index.html#sha256:af1ddf4b4c706c7b1be7f0fce3afd752b772df16962307046f24fe0e7364fc97",
+          "repo:apps/web/src/App.test.tsx#sha256:68a79eec5285298961b85d42cd34da456b40b709b0757f80d89ddc123ea94193",
+          "repo:scripts/browser_layout_audit.mjs#sha256:e678172a052edb868bf653fb404cc982ca92c941cd9efea16463b86b87ecb6ed"
+        ],
+        "candidate_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
+        "verification_policy": "verification.education.high.v2",
+        "verifier_id": "chalktrace.verifier.accessibility",
+        "verifier_version": "2026.07.15",
+        "evidence_hash": "sha256:96d1ee91ae707c538a431c3e4cd1a9de3f2af0bf58aeb98eca10f173a1aa085b"
+      },
+      {
+        "name": "sandbox",
+        "status": "pass",
+        "code": "constrained_browser_runtime",
+        "summary": "The code-native runtime uses a same-origin CSP, no generated-script execution, and an explicit offline API allowlist.",
+        "evidence_refs": [
+          "repo:chalktrace/api/app.py#sha256:068db4e5df954756eee75111a3396f00682b265a4baa36f0e97885df1dd798cb",
+          "repo:apps/web/public/sw.js#sha256:96c26fda58310a051f4d5e438da2a07fc5d9801d7495fdee10412eb3257a2145"
+        ],
+        "candidate_hash": "sha256:3661db8cbf59abc784a8b12f93142fe58f2ea0c99be1a901d7f837eb4efa5a70",
+        "verification_policy": "verification.education.high.v2",
+        "verifier_id": "chalktrace.verifier.sandbox",
+        "verifier_version": "2026.07.15",
+        "evidence_hash": "sha256:c2d1a113fd1c42be911137888fe92b7c77ce7d86a6f126da87360e34a6406ac2"
       }
     ],
+    "model_ids": [],
+    "prompt_hashes": [],
+    "model_lineage_status": "declared_fixture",
+    "provider_response_ids": [],
+    "created_at": "2026-07-14T12:00:00Z",
+    "attestation": {
+      "algorithm": "ed25519",
+      "key_id": "chalktrace-product-sample-2026-07",
+      "public_key": "wUaj4ySHrq0WZBeBwP/IrAbK2TNKzHN5BFbn+Fdy1aM=",
+      "signature": "F0SZ8s8Cew1nFP4IS0aLh3vcQ8wB6cBnjlycOe9jWQlHc0EDkkHUPPwP9bssfJOuW6iL/ECW2nRahY5vA4VIAg=="
+    }
+  },
+  "lesson_accel_definition": {
+    "schema_version": "proof-card.v1",
+    "proof_id": "proof_accel_definition_v1",
+    "object_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
+    "object_type": "learning_object",
     "source_span_ids": [
-      "src_lecture_03_p4",
-      "nasa_bga_newton_vectors"
+      "nasa_bga_newton_accel_def",
+      "nasa_bga_newton_vectors",
+      "src_lecture_03_p4"
     ],
-    "verification_policy": "verification.education.high.v2"
+    "source_bindings": [
+      {
+        "span_id": "nasa_bga_newton_accel_def",
+        "content_hash": "sha256:b9c89e38c53ddff849fca347253edab43dc8ae0928563c9f32e15ae7f1241a7a"
+      },
+      {
+        "span_id": "nasa_bga_newton_vectors",
+        "content_hash": "sha256:528ac93eb1142b9055e93ce70392527cd62ccb0f7fda39a60f022d00400c7967"
+      },
+      {
+        "span_id": "src_lecture_03_p4",
+        "content_hash": "sha256:34d8c60587db8150cf27924693d119d86fdb6dc0e7b90e1a72c5caf187308f95"
+      }
+    ],
+    "claim_ids": [
+      "claim_delta_v_over_delta_t",
+      "claim_sign_records_direction"
+    ],
+    "verification_policy": "verification.education.high.v2",
+    "checks": [
+      {
+        "name": "schema",
+        "status": "pass",
+        "code": "schema_valid",
+        "summary": "The exact item validates against the public contract and the artifact has every required field.",
+        "evidence_refs": [
+          "repo:chalktrace/contracts/models.py#sha256:fcd4863dcf5ab57663c334511cd9cbbe7353121f23adbaff10eebfd7500a8397",
+          "candidate:sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c"
+        ],
+        "candidate_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
+        "verification_policy": "verification.education.high.v2",
+        "verifier_id": "chalktrace.verifier.schema",
+        "verifier_version": "2026.07.15",
+        "evidence_hash": "sha256:bd1d1cddf4a029f5c1f4c4eb6508067479384227371be58b39ac51d7c45ff31a"
+      },
+      {
+        "name": "source_support",
+        "status": "pass",
+        "code": "exact_source_support",
+        "summary": "Every cited claim resolves to a content-addressed course region, including the public-domain NASA instructional regions.",
+        "evidence_refs": [
+          "source:src_lecture_03_p4#sha256:34d8c60587db8150cf27924693d119d86fdb6dc0e7b90e1a72c5caf187308f95",
+          "source:src_notes_sign_table#sha256:4be313a0a7f5a637bf16020be95e4b28eb75a6df4fbb1c41fdc4912cd525308e",
+          "source:src_quiz_feedback_02#sha256:254d9d743f079bf3ac0e99f390e3f40d8c98890155f7ee0594316d825dc5a858",
+          "source:nasa_bga_newton_accel_def#sha256:b9c89e38c53ddff849fca347253edab43dc8ae0928563c9f32e15ae7f1241a7a",
+          "source:nasa_bga_newton_vectors#sha256:528ac93eb1142b9055e93ce70392527cd62ccb0f7fda39a60f022d00400c7967"
+        ],
+        "candidate_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
+        "verification_policy": "verification.education.high.v2",
+        "verifier_id": "chalktrace.verifier.source_support",
+        "verifier_version": "2026.07.15",
+        "evidence_hash": "sha256:544299f2c24f37bbdee0ac789264e1750f5dedc4230341c701e8af0adc04bef2"
+      },
+      {
+        "name": "executable_correctness",
+        "status": "pass",
+        "code": "physics_cases_pass",
+        "summary": "2,048 generated sign and pre-reversal boundary cases passed.",
+        "evidence_refs": [
+          "physics-motion-properties.v1",
+          "repo:chalktrace/domain/physics.py#sha256:5365668c03b2388b003faaa5895f894bcf9dffa30aae7528948bf10ba9b60627",
+          "repo:tests/unit/test_physics_domain.py#sha256:d63e9d51fedd70b23ba06bd5fcaacc9805ba01b3a7cdc40e67f4e5ceb72a6a3a",
+          "repo:apps/web/src/motion.ts#sha256:7bb1dac56bdefa852e9f1c3a792b0eb673dce705c0606d29d33142d3828e24ce",
+          "repo:apps/web/src/motion.test.ts#sha256:868c013df59d419cd412c91d2819668a70e4ab15779e178a61b5135b3ca1dc9a"
+        ],
+        "candidate_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
+        "verification_policy": "verification.education.high.v2",
+        "verifier_id": "chalktrace.verifier.executable_correctness",
+        "verifier_version": "2026.07.15",
+        "evidence_hash": "sha256:6174a85dcfafd683e4a882aa98f1550786fe04360a2a0b50342ac58c6ffebc7d"
+      },
+      {
+        "name": "adversarial_solve",
+        "status": "pass",
+        "code": "single_answer_under_stated_horizon",
+        "summary": "The private oracle finds one accepted answer and no conflicting description within the stated horizon.",
+        "evidence_refs": [
+          "candidate:sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
+          "oracle:delta-v-over-delta-t-v1"
+        ],
+        "candidate_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
+        "verification_policy": "verification.education.high.v2",
+        "verifier_id": "chalktrace.verifier.adversarial_solve",
+        "verifier_version": "2026.07.15",
+        "evidence_hash": "sha256:0aee0e956afb346d4d5b769433f7797c951bc02bd22dfcd469fc744ad714f7be"
+      },
+      {
+        "name": "hint_leakage",
+        "status": "pass",
+        "code": "no_early_answer",
+        "summary": "The first three help stages teach a comparison procedure without asserting this item’s answer.",
+        "evidence_refs": [
+          "repo:chalktrace/sample.py#sha256:5055446bb301cdad23f83d97c7ed53a85235eed1c3edc6ecbf0c5665cf3fbbcc"
+        ],
+        "candidate_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
+        "verification_policy": "verification.education.high.v2",
+        "verifier_id": "chalktrace.verifier.hint_leakage",
+        "verifier_version": "2026.07.15",
+        "evidence_hash": "sha256:f8312172e237d1e85478c7a609d2fc8d1f0045174daf9b0f9254caad475777b9"
+      },
+      {
+        "name": "accessibility",
+        "status": "pass",
+        "code": "automated_accessibility_contract_passed",
+        "summary": "JSDOM contracts cover landmarks, keyboard paths, focus, and status announcements; the release Chromium script checks core interactions, accessible control names, and horizontal overflow at 390 px and 320 px.",
+        "evidence_refs": [
+          "repo:apps/web/src/App.tsx#sha256:4c5d403b6352bfa259e5e21f99b9f01d8500cca116a5001bd5eb38e9b3ea5741",
+          "repo:apps/web/src/styles.css#sha256:a248916e010a8a6016409f76337a40a410963b25346cf2eca5ff5a84aeecae33",
+          "repo:apps/web/index.html#sha256:af1ddf4b4c706c7b1be7f0fce3afd752b772df16962307046f24fe0e7364fc97",
+          "repo:apps/web/src/App.test.tsx#sha256:68a79eec5285298961b85d42cd34da456b40b709b0757f80d89ddc123ea94193",
+          "repo:scripts/browser_layout_audit.mjs#sha256:e678172a052edb868bf653fb404cc982ca92c941cd9efea16463b86b87ecb6ed"
+        ],
+        "candidate_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
+        "verification_policy": "verification.education.high.v2",
+        "verifier_id": "chalktrace.verifier.accessibility",
+        "verifier_version": "2026.07.15",
+        "evidence_hash": "sha256:4fb6607c1cd3202dc657c98ccab6aa8fcfacca7c96c8b35c7d2c123cd10e6e52"
+      },
+      {
+        "name": "sandbox",
+        "status": "pass",
+        "code": "constrained_browser_runtime",
+        "summary": "The code-native runtime uses a same-origin CSP, no generated-script execution, and an explicit offline API allowlist.",
+        "evidence_refs": [
+          "repo:chalktrace/api/app.py#sha256:068db4e5df954756eee75111a3396f00682b265a4baa36f0e97885df1dd798cb",
+          "repo:apps/web/public/sw.js#sha256:96c26fda58310a051f4d5e438da2a07fc5d9801d7495fdee10412eb3257a2145"
+        ],
+        "candidate_hash": "sha256:0ea36c80326924a5a0624bba8d1c76647ac3fb5cd919cf22d7f9ad3141bf6d1c",
+        "verification_policy": "verification.education.high.v2",
+        "verifier_id": "chalktrace.verifier.sandbox",
+        "verifier_version": "2026.07.15",
+        "evidence_hash": "sha256:a1400480c7b608db4feb1ee937632d3f28d900c8fed6c160e1d8f6abcab35b85"
+      }
+    ],
+    "model_ids": [],
+    "prompt_hashes": [],
+    "model_lineage_status": "declared_fixture",
+    "provider_response_ids": [],
+    "created_at": "2026-07-14T12:00:00Z",
+    "attestation": {
+      "algorithm": "ed25519",
+      "key_id": "chalktrace-product-sample-2026-07",
+      "public_key": "wUaj4ySHrq0WZBeBwP/IrAbK2TNKzHN5BFbn+Fdy1aM=",
+      "signature": "8RAOU7KRFQGnNZzu9QNnuGX6rr9hIwnxByTHcUH760hzCgIkiReFO0QiMQ1gat31bz7hSTr1bQm4CQgi3HnaBw=="
+    }
   }
 }

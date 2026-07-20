@@ -85,16 +85,17 @@ def ingest(
         "gpt-5.6-sol", help="The model that produced the answer given to --capture-answer."
     ),
 ) -> None:
-    """Turn any real course file into content-addressed spans and a gated, quarantined candidate.
+    """Turn a supported course file into content-addressed, quarantined source regions.
 
     The document is treated as untrusted data. Nothing in it is executed or followed,
     and the resulting candidate cannot publish: publication always requires the full
-    seven-check release policy.
+    course policy and an authorized educator review.
     """
 
-    from chalktrace.ingest import ingest_course_document, write_bundle
+    from chalktrace.ingest import extract_course_upload, ingest_course_document, write_bundle
 
-    text = document.read_text(encoding="utf-8")
+    extracted = extract_course_upload(document.name, document.read_bytes())
+    text = "\n\n".join(f"# {part.title}\n\n{part.text}" for part in extracted)
     document_title = title or document.stem.replace("-", " ").replace("_", " ").strip()
     kwargs: dict[str, object] = {"document_title": document_title}
     if objective is not None:
@@ -111,7 +112,9 @@ def ingest(
     typer.echo(f"Candidate hash: {bundle.candidate_hash}")
     for check in bundle.checks:
         typer.echo(f"  check {check.name}: {check.status.value} ({check.code})")
-    typer.echo(f"Verdict: {bundle.verdict} — publication requires the full seven-check release policy")
+    typer.echo(
+        f"Verdict: {bundle.verdict} — publication requires the full course policy and educator review"
+    )
     target = write_bundle(bundle, out)
     typer.echo(f"Bundle: {target}")
 

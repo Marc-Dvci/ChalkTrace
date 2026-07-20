@@ -22,7 +22,9 @@ COPY scripts/browser_layout_audit.mjs ./scripts/browser_layout_audit.mjs
 RUN pip install --no-cache-dir --require-hashes -r requirements.lock
 COPY --from=web-build /src/apps/web/dist ./apps/web/dist
 COPY sample_course ./sample_course
-RUN useradd --create-home --uid 10001 chalktrace && chown -R chalktrace:chalktrace /app
+RUN useradd --create-home --uid 10001 chalktrace \
+    && mkdir -p /app/.chalktrace \
+    && chown -R chalktrace:chalktrace /app
 USER chalktrace
 EXPOSE 7777
 HEALTHCHECK --interval=20s --timeout=3s --retries=3 CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7777/health', timeout=2)"]

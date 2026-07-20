@@ -12,6 +12,10 @@ class Settings(BaseSettings):
     host: str = "127.0.0.1"
     port: int = Field(default=7777, ge=1, le=65535)
     log_level: str = "INFO"
+    database_path: Path = Path(".chalktrace/chalktrace.db")
+    signing_key_path: Path = Path(".chalktrace/product-signing-key.pem")
+    session_ttl_hours: int = Field(default=24, ge=1, le=24 * 30)
+    upload_max_bytes: int = Field(default=25 * 1024 * 1024, ge=1024, le=100 * 1024 * 1024)
     openai_api_key: str | None = Field(default=None, validation_alias="OPENAI_API_KEY")
     openai_architect_model: str = "gpt-5.6-sol"
     openai_builder_model: str = "gpt-5.6-terra"

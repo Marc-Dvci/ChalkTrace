@@ -14,11 +14,11 @@ describe("typed API boundary", () => {
         headers: { "content-type": "application/json" }
       })
     );
-    await api.attempt("judge_session_1", "item_v3", "choice_a");
+    await api.attempt("product_session_1", "item_v3", "choice_a");
     expect(fetchMock).toHaveBeenCalledOnce();
     const [, options] = fetchMock.mock.calls[0]!;
     expect(JSON.parse(String(options?.body))).toEqual({
-      session_id: "judge_session_1",
+      session_id: "product_session_1",
       item_id: "item_v3",
       choice_id: "choice_a"
     });
@@ -32,7 +32,7 @@ describe("typed API boundary", () => {
         headers: { "content-type": "application/json" }
       })
     );
-    await expect(api.hint("judge_session_1", "missing")).rejects.toThrow(
+    await expect(api.hint("product_session_1", "missing")).rejects.toThrow(
       "Unknown or withdrawn item"
     );
   });
@@ -44,10 +44,10 @@ describe("typed API boundary", () => {
         headers: { "content-type": "application/json" }
       })
     );
-    await api.teachBack("judge_session_1", "Velocity and acceleration are signed.");
+    await api.teachBack("product_session_1", "Velocity and acceleration are signed.");
     const [, options] = fetchMock.mock.calls[0]!;
     expect(JSON.parse(String(options?.body))).toEqual({
-      session_id: "judge_session_1",
+      session_id: "product_session_1",
       media_kind: "text",
       derived_text: "Velocity and acceleration are signed."
     });

@@ -2,12 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { api } from "./api";
 import { describeMotionState, describeVelocityTrend, velocityAt } from "./motion";
+import { CourseStudio } from "./Studio";
 import type {
   AttemptResult,
   ChallengeResult,
   Concept,
   DemoPayload,
-  EducatorAudit,
   HintResult,
   LessonRelease,
   ProofCard,
@@ -129,7 +129,7 @@ const navItems: Array<{ id: View; label: string; icon: IconName }> = [
   { id: "map", label: "Course map", icon: "map" },
   { id: "build", label: "Build & verify", icon: "build" },
   { id: "trace", label: "Evidence trace", icon: "trace" },
-  { id: "instructor", label: "Instructor", icon: "audit" }
+  { id: "instructor", label: "Course studio", icon: "audit" }
 ];
 
 function errorMessage(reason: unknown, fallback: string) {
@@ -279,7 +279,7 @@ function App() {
 
         <div className="course-switcher">
           <div className="course-icon">EM</div>
-          <div><strong>{demo.course_title}</strong><span>Synthetic judge workspace</span></div>
+          <div><strong>{demo.course_title}</strong><span>Verified sample workspace</span></div>
           <span className={`course-mode ${proofValid === false ? "blocked" : ""}`}>{proofValid === null ? "Checking" : proofValid ? "Verified" : "Blocked"}</span>
         </div>
 
@@ -334,7 +334,7 @@ function App() {
           {view === "map" && <MapView demo={demo} selected={selectedConcept} onSelect={setSelectedConcept} onOpenSource={setSelectedSource} onNavigate={navigate} onStartLesson={openLesson} />}
           {view === "build" && <BuildView demo={demo} lesson={activeLesson} onSelectLesson={setActiveLessonId} proofValid={proofValid} onOpenProof={() => setProofOpen(true)} />}
           {view === "trace" && <TraceView demo={demo} sessionId={sessionId} online={online} proofValid={proofValid} attempt={attempt} onOpenProof={() => setProofOpen(true)} onOpenSource={setSelectedSource} onChallengeOutcome={applyChallengeOutcome} onModalChange={setNestedModalOpen} />}
-          {view === "instructor" && <InstructorView demo={demo} online={online} onOpenSource={setSelectedSource} onNavigate={navigate} />}
+          {view === "instructor" && <CourseStudio />}
         </main>
       </div>
 
@@ -974,92 +974,6 @@ function TraceView({ demo, sessionId, online, proofValid, attempt, onOpenProof, 
   );
 }
 
-export function InstructorView({ demo, online, onOpenSource, onNavigate }: { demo: DemoPayload; online: boolean; onOpenSource: (source: SourceSpan) => void; onNavigate: (view: View) => void }) {
-  const [audit, setAudit] = useState<EducatorAudit | null>(null);
-  const [auditError, setAuditError] = useState<string | null>(null);
-  const conceptTitle = (id: string) => demo.concepts.find((concept) => concept.concept_id === id)?.title ?? id.replaceAll("_", " ");
-  const withdrawnCount = demo.assessment_claims.filter((claim) => claim.status === "withdrawn").length;
-  const licensedSources = demo.sources.filter((source) => source.license !== null).length;
-
-  useEffect(() => {
-    let cancelled = false;
-    api.educatorAudit()
-      .then((result) => { if (!cancelled) setAudit(result); })
-      .catch((reason: unknown) => { if (!cancelled) setAuditError(errorMessage(reason, "The course audit is unavailable right now.")); });
-    return () => { cancelled = true; };
-  }, []);
-
-  return (
-    <div className="page instructor-page">
-      <section className="page-heading">
-        <div>
-          <div className="eyebrow">Course operations</div>
-          <h1>Review what shapes your learners’ paths</h1>
-          <p>Bind approved sources, release only verified activities, review challenges, and see withdrawals before the next learner receives the plan.</p>
-        </div>
-        <div className="heading-stat"><small>Plan revision</small><strong>{demo.plan_revision}</strong><span>{withdrawnCount} withdrawn claim{withdrawnCount === 1 ? "" : "s"} this session</span></div>
-      </section>
-
-      <div className="instructor-grid">
-        <section className="rail-card queue-card" aria-labelledby="queue-title">
-          <div className="rail-title"><Icon name="audit" size={18} /><strong id="queue-title">Challenge review queue</strong><span>{demo.assessment_claims.length}</span></div>
-          {demo.assessment_claims.map((claim) => {
-            const claimSource = demo.sources.find((source) => source.span_id === claim.source_span_ids[0]);
-            return (
-              <div className={`queue-item ${claim.status}`} key={claim.claim_id}>
-                <div className="queue-status">{claim.status === "withdrawn" ? "withdrawn" : "reviewable"}</div>
-                <p>{claim.text}</p>
-                <small>planning weight {claim.planning_weight.toFixed(2)} · {claim.status === "withdrawn" ? "removed from every future plan" : "counts toward planning until challenged"}</small>
-                <div className="queue-actions">
-                  {claimSource && <button className="text-action" onClick={() => onOpenSource(claimSource)}>Cited source ↗</button>}
-                  <button className="text-action" onClick={() => onNavigate("trace")}>Evidence trace ↗</button>
-                </div>
-              </div>
-            );
-          })}
-          {audit && audit.withdrawn_object_ids.length > 0 && (
-            <small className="queue-note">Withdrawn objects propagated to planning: {audit.withdrawn_object_ids.join(", ")}</small>
-          )}
-          <div className="authority-note"><Icon name="shield" size={19} /><p><strong>Read-only authority</strong>Instructor analytics never publish or withdraw content; only verifier evidence can do that.</p></div>
-        </section>
-
-        <div className="instructor-side">
-          <section className="rail-card" aria-labelledby="coverage-title">
-            <div className="rail-title"><Icon name="map" size={18} /><strong id="coverage-title">Coverage & bottlenecks</strong></div>
-            {auditError && <p role="status">{online ? auditError : "Connect to load the live course audit."}</p>}
-            {audit && (
-              <dl className="instructor-facts">
-                <div><dt>Objectives without a released activity</dt><dd>{audit.uncovered_objective_ids.length ? audit.uncovered_objective_ids.map(conceptTitle).join(", ") : "none"}</dd></div>
-                <div><dt>Prerequisite bottlenecks</dt><dd>{audit.prerequisite_bottleneck_ids.map(conceptTitle).join(", ") || "none"}</dd></div>
-                <div><dt>Assessment concentration</dt><dd>{Object.entries(audit.assessment_concentration).map(([id, count]) => `${conceptTitle(id)} (${count})`).join(", ") || "none"}</dd></div>
-              </dl>
-            )}
-          </section>
-
-          <section className="rail-card" aria-labelledby="health-title">
-            <div className="rail-title"><Icon name="source" size={18} /><strong id="health-title">Source health</strong><span>{demo.sources.length}</span></div>
-            <dl className="instructor-facts">
-              <div><dt>Content-addressed regions</dt><dd>{demo.sources.length} bound · {licensedSources} with explicit license metadata</dd></div>
-              {audit && <div><dt>Inaccessible or stale sources</dt><dd>{audit.inaccessible_source_ids.length + audit.stale_or_unlicensed_source_ids.length === 0 ? "none" : [...audit.inaccessible_source_ids, ...audit.stale_or_unlicensed_source_ids].join(", ")}</dd></div>}
-              {audit && audit.impact_preview.changed_source_ids.length > 0 && (
-                <div><dt>If {audit.impact_preview.changed_source_ids.join(", ")} changes</dt><dd>re-verify {audit.impact_preview.reverify_ids.join(", ")}</dd></div>
-              )}
-            </dl>
-            <div className="instructor-sources">
-              {demo.sources.map((source) => (
-                <button key={source.span_id} className="compact-source" onClick={() => onOpenSource(source)}>
-                  <Icon name="source" size={16} />
-                  <span>{source.document_title}<small>{source.license ?? "Course-owned synthetic material (CC0)"}</small></span>↗
-                </button>
-              ))}
-            </div>
-          </section>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function ProofDrawer({ card, valid, onClose }: { card: ProofCard; valid: boolean | null; onClose: () => void }) {
   const dialogRef = useDialogFocus<HTMLElement>(onClose);
   const passedChecks = card.checks.filter((check) => check.status === "pass").length;
@@ -1070,7 +984,7 @@ export function ProofDrawer({ card, valid, onClose }: { card: ProofCard; valid: 
         <div className="proof-hero"><div className="proof-seal"><Icon name="shield" size={28} /></div><div><div className="eyebrow">ChalkTrace ProofCard</div><h2 id="proof-title">{valid ? "Exact learning object verified" : "Inspect this learning object’s evidence"}</h2><p>This receipt binds sources and checks to the bytes the learner received.</p></div></div>
         <div className={`signature-status ${valid === null ? "pending" : valid ? "valid" : "invalid"}`}><Icon name={valid ? "check" : "shield"} size={19} /><div><strong>{valid === null ? "Checking release attestation…" : valid ? "Ed25519 attestation valid" : "Release attestation could not be verified"}</strong><small>{card.attestation?.key_id ?? "No release signature is attached"}</small></div></div>
         <section className="proof-section"><div className="proof-section-title"><span>Required evidence</span><b>{passedChecks}/{card.checks.length} passed</b></div>{card.checks.map((check) => <div className={`proof-check ${check.status}`} key={check.name}><span>{check.status === "pass" ? <Icon name="check" size={15} /> : "!"}</span><div><strong>{check.name.replaceAll("_", " ")}</strong><small>{check.summary}</small></div><code>{check.code}</code></div>)}</section>
-        <section className="proof-section proof-models"><div className="proof-section-title"><span>Build provenance</span></div>{card.model_ids.length > 0 ? card.model_ids.map((model) => <div key={model}><Icon name="spark" size={16} /><strong>{model}</strong><span>provider-identified proposal · independent verification required</span></div>) : <div><Icon name="shield" size={16} /><strong>Declared release fixture</strong><span>deterministic, content-addressed judge object</span></div>}</section>
+        <section className="proof-section proof-models"><div className="proof-section-title"><span>Build provenance</span></div>{card.model_ids.length > 0 ? card.model_ids.map((model) => <div key={model}><Icon name="spark" size={16} /><strong>{model}</strong><span>provider-identified proposal · independent verification required</span></div>) : <div><Icon name="shield" size={16} /><strong>Declared release fixture</strong><span>deterministic, content-addressed sample object</span></div>}</section>
         <section className="proof-section hash-section"><div><span>Object hash</span><code>{card.object_hash}</code></div><div><span>Verification policy</span><code>{card.verification_policy}</code></div><div><span>Created</span><code>{new Date(card.created_at).toLocaleString()}</code></div></section>
         <p className="proof-boundary"><Icon name="shield" size={17} />Public evidence excludes answer keys, private rationales, course text beyond cited excerpts, and hidden model reasoning.</p>
       </aside>
@@ -1093,7 +1007,7 @@ export function SourceDrawer({ source, onClose }: { source: SourceSpan; onClose:
 }
 
 function ChallengeDialog({ sessionId, targetId, onOutcome, onClose }: { sessionId: string; targetId: string; onOutcome: (outcome: ChallengeResult) => Promise<void>; onClose: () => void }) {
-  const [reason, setReason] = useState(targetId === "claim_exam_frequency" ? "The cited quiz does not establish how often this appears on the exam." : "Please try to find a defensible alternate answer or unsupported assumption.");
+  const [reason, setReason] = useState("");
   const [result, setResult] = useState<ChallengeResult | null>(null);
   const [pendingOutcome, setPendingOutcome] = useState<ChallengeResult | null>(null);
   const [busy, setBusy] = useState(false);
@@ -1124,7 +1038,7 @@ function ChallengeDialog({ sessionId, targetId, onOutcome, onClose }: { sessionI
         <button className="drawer-close" onClick={onClose} aria-label="Close challenge">×</button>
         {!result ? <>
           <div className="challenge-symbol">⚑</div><div className="eyebrow">Challenge protocol</div><h2 id="challenge-title">Make ChalkTrace try to disprove itself</h2><p>ChalkTrace freezes the exact object and reruns the checks responsible for this claim. If support fails, every dependent learning decision is rebuilt automatically.</p>
-          <label htmlFor="challenge-reason">What should we challenge?</label><textarea id="challenge-reason" value={reason} onChange={(event) => { setReason(event.target.value); setError(null); }} minLength={8} maxLength={1000} />
+          <label htmlFor="challenge-reason">What should we challenge?</label><textarea id="challenge-reason" value={reason} placeholder="Describe the source, answer, or assumption that should be rechecked." onChange={(event) => { setReason(event.target.value); setError(null); }} minLength={8} maxLength={1000} />
           <div className="challenge-checks"><span><Icon name="check" size={14} /> Source entailment</span><span><Icon name="check" size={14} /> {targetId === "claim_exam_frequency" ? "Assessment inventory" : "Executable cases"}</span><span><Icon name="shield" size={14} /> Independent verification</span></div>
           {error && <div className="action-error" role="alert"><strong>{pendingOutcome ? "Challenge recorded; local update pending." : "Challenge not completed."}</strong><span>{error}</span></div>}
           <button className="button primary full" disabled={reason.trim().length < 8 || busy} onClick={run}>{busy ? "Falsification in progress…" : pendingOutcome ? "Retry local update" : "Run challenge"} <Icon name="arrow" size={17} /></button>

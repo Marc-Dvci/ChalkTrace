@@ -4,9 +4,11 @@ services:
     ports:
       - "7777:7777"
     environment:
-      CHALKTRACE_ENVIRONMENT: judge
+      CHALKTRACE_ENVIRONMENT: development
       CHALKTRACE_LIVE_BUILD_ENABLED: "false"
       CHALKTRACE_MCP_ENABLED: "false"
+    volumes:
+      - chalktrace-data:/app/.chalktrace
     read_only: true
     tmpfs:
       - /tmp:size=64m,noexec,nosuid
@@ -15,3 +17,6 @@ services:
     cap_drop:
       - ALL
     restart: unless-stopped
+
+volumes:
+  chalktrace-data:

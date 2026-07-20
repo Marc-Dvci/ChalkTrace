@@ -10,7 +10,7 @@ from chalktrace.verification.proof import sign_proof_card
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPECTED = ROOT / "sample_course" / "expected"
-KEY_ID = "chalktrace-build-week-2026-07"
+KEY_ID = "chalktrace-product-sample-2026-07"
 
 
 def main() -> None:

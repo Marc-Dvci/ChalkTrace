@@ -11,7 +11,7 @@ from chalktrace.verification.gate import bind_check, candidate_hash
 INGEST_VERIFICATION_POLICY = "verification.ingest.quarantine.v1"
 INGEST_REQUIRED_CHECKS: frozenset[str] = frozenset({"schema", "source_binding"})
 DEFAULT_OBJECTIVE = "Draft objective derived from the ingested document; requires educator review."
-MAX_SPAN_CHARS = 600
+MAX_SPAN_CHARS = 1600
 
 _HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
 
@@ -25,11 +25,30 @@ def _slug(text: str, *, max_chars: int = 24) -> str:
     return cleaned[:max_chars].rstrip("_") or "section"
 
 
-def _bounded(text: str) -> str:
+def _bounded_chunks(text: str) -> tuple[str, ...]:
     collapsed = re.sub(r"[ \t]+", " ", text).strip()
     if len(collapsed) <= MAX_SPAN_CHARS:
-        return collapsed
-    return collapsed[: MAX_SPAN_CHARS - 1].rstrip() + "…"
+        return (collapsed,) if collapsed else ()
+    chunks: list[str] = []
+    remaining = collapsed
+    while remaining:
+        if len(remaining) <= MAX_SPAN_CHARS:
+            chunks.append(remaining)
+            break
+        boundary = max(
+            remaining.rfind("\n\n", 0, MAX_SPAN_CHARS + 1),
+            remaining.rfind(". ", 0, MAX_SPAN_CHARS + 1),
+            remaining.rfind(" ", 0, MAX_SPAN_CHARS + 1),
+        )
+        if boundary < MAX_SPAN_CHARS // 2:
+            boundary = MAX_SPAN_CHARS
+        elif remaining[boundary : boundary + 2] == ". ":
+            boundary += 1
+        chunk = remaining[:boundary].strip()
+        if chunk:
+            chunks.append(chunk)
+        remaining = remaining[boundary:].strip()
+    return tuple(chunks)
 
 
 class IngestBundle(StrictModel):
@@ -77,21 +96,23 @@ def parse_course_document(text: str, *, document_title: str) -> tuple[SourceSpan
         sections = [(f"Paragraph block {index + 1}", [block]) for index, block in enumerate(paragraphs)]
 
     spans: list[SourceSpan] = []
-    for index, (heading, lines) in enumerate(sections):
-        body = _bounded("\n".join(lines))
-        if not body:
-            continue
-        spans.append(
-            SourceSpan(
-                span_id=f"ing_{index + 1:02d}_{_slug(heading)}",
-                document_title=document_title,
-                locator=heading,
-                text=body,
-                media_type="text/markdown",
-                confidence=1.0,
-                content_hash=_sha(body),
+    span_index = 0
+    for heading, lines in sections:
+        bodies = _bounded_chunks("\n".join(lines))
+        for part, body in enumerate(bodies, start=1):
+            span_index += 1
+            locator = heading if len(bodies) == 1 else f"{heading} · part {part}"
+            spans.append(
+                SourceSpan(
+                    span_id=f"ing_{span_index:02d}_{_slug(heading)}",
+                    document_title=document_title,
+                    locator=locator,
+                    text=body,
+                    media_type="text/markdown",
+                    confidence=1.0,
+                    content_hash=_sha(body),
+                )
             )
-        )
     return tuple(spans)
 
 

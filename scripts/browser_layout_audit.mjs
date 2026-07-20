@@ -137,7 +137,8 @@ layouts.push(await metrics("learn-mobile"));
 for (const [label, name] of [
   ["Course map", "map-mobile"],
   ["Build & verify", "build-mobile"],
-  ["Evidence trace", "trace-mobile"]
+  ["Evidence trace", "trace-mobile"],
+  ["Course studio", "studio-auth-mobile"]
 ]) {
   await clickByText(label, ".nav-item");
   layouts.push(await metrics(name));
@@ -156,13 +157,22 @@ for (const [label, name] of [
   ["Learn", "learn-compact"],
   ["Course map", "map-compact"],
   ["Build & verify", "build-compact"],
-  ["Evidence trace", "trace-compact"]
+  ["Evidence trace", "trace-compact"],
+  ["Course studio", "studio-auth-compact"]
 ]) {
   await clickByText(label, ".nav-item");
   layouts.push(await metrics(name));
 }
 
+await clickByText("Evidence trace", ".nav-item");
 await clickByText("Challenge assessment claim");
+await evaluate(`(() => {
+  const textarea = document.querySelector('#challenge-reason');
+  const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set;
+  setter?.call(textarea, 'The cited source may not support this assessment claim.');
+  textarea?.dispatchEvent(new Event('input', { bubbles: true }));
+})()`);
+await wait();
 await clickByText("Run challenge");
 for (let attempt = 0; attempt < 20; attempt += 1) {
   if (await evaluate("Boolean(document.querySelector('.challenge-result'))")) break;

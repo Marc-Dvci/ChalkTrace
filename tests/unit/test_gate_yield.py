@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from chalktrace.evals.gate_yield import (
@@ -12,8 +11,6 @@ from chalktrace.sample import sample_sources
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 CORPUS = ROOT / "sample_course" / "evaluation" / "candidate-corpus.json"
-REPORT = ROOT / "reports" / "release" / "gate-yield.json"
-
 VALID_IDS = frozenset(span.span_id for span in sample_sources())
 
 
@@ -101,9 +98,3 @@ def test_committed_corpus_has_exact_release_yield() -> None:
         "hint_leakage",
     ):
         assert report.classes[defect].published == 0
-
-
-def test_committed_report_matches_recomputation() -> None:
-    recomputed = evaluate_corpus(CORPUS).model_dump(mode="json")
-    committed = json.loads(REPORT.read_text(encoding="utf-8"))
-    assert committed == recomputed

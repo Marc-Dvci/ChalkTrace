@@ -1,5 +1,90 @@
 export type View = "learn" | "map" | "build" | "trace" | "instructor";
 
+export interface AuthContext {
+  user_id: string;
+  email: string;
+  display_name: string;
+  organization_id: string;
+  organization_name: string;
+  organization_slug: string;
+  role: "owner" | "educator" | "learner";
+}
+
+export interface CourseSummary {
+  course_id: string;
+  title: string;
+  description: string;
+  created_at: string;
+  role: "owner" | "educator" | "learner";
+  document_count?: number;
+  draft_count?: number;
+  published_count?: number;
+}
+
+export interface CourseSourceDocument {
+  document_id: string;
+  filename: string;
+  media_type: string;
+  content_hash: string;
+  extracted_characters: number;
+  created_at: string;
+  spans: Array<{
+    span_id: string;
+    locator: string;
+    text: string;
+    media_type: string;
+    confidence: number;
+    content_hash: string;
+  }>;
+}
+
+export interface CourseLessonCandidate {
+  schema_version: "learning-object.course.v1";
+  lesson_id: string;
+  title: string;
+  objective: string;
+  prompt: string;
+  choices: Choice[];
+  source_bindings: Array<{ span_id: string; content_hash: string }>;
+  evidence_quotes: Array<{ span_id: string; quote: string }>;
+  orient_hint: string;
+  principle_hint: string;
+  next_step_hint: string;
+  artifact_type: "evidence-choice.v1";
+}
+
+export interface CourseDraft {
+  draft_id: string;
+  candidate: CourseLessonCandidate;
+  candidate_hash: string;
+  checks: CheckResult[];
+  verification_policy: string;
+  status: "needs_review" | "blocked" | "approved" | "published" | "rejected";
+  model_id: string | null;
+  provider_response_id: string | null;
+  created_at: string;
+  reviewed_at: string | null;
+}
+
+export interface PublishedCourseLesson {
+  published_lesson_id: string;
+  candidate: CourseLessonCandidate;
+  object_hash: string;
+  proof_card: ProofCard;
+  published_at: string;
+}
+
+export interface CourseChallenge {
+  challenge_id: string;
+  target_id: string;
+  reason_digest: string;
+  reason_text: string;
+  status: "open" | "resolved" | "withdrawn" | "rejected";
+  resolution: string | null;
+  created_at: string;
+  resolved_at: string | null;
+}
+
 export interface SourceSpan {
   span_id: string;
   document_title: string;

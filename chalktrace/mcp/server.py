@@ -183,7 +183,7 @@ def build_mcp_server(
     )
     def get_verified_activity(
         activity_id: Annotated[str, Field(min_length=3, max_length=120)] = "activity_sign_contrast",
-        session_id: Annotated[str, Field(min_length=8, max_length=100)] = "mcp_judge_session",
+        session_id: Annotated[str, Field(min_length=8, max_length=100)] = "mcp_sample_session",
     ) -> dict[str, Any]:
         if not sample_release_is_publishable():
             return {"found": False, "reason_code": "publication_evidence_missing_or_stale"}
@@ -291,7 +291,7 @@ def build_mcp_server(
     )
     def explain_decision(
         activity_id: Annotated[str, Field(min_length=3, max_length=120)] = "activity_sign_contrast",
-        session_id: Annotated[str, Field(min_length=8, max_length=100)] = "mcp_judge_session",
+        session_id: Annotated[str, Field(min_length=8, max_length=100)] = "mcp_sample_session",
     ) -> dict[str, Any]:
         if not sample_release_is_publishable():
             return {"found": False, "reason_code": "publication_evidence_missing_or_stale"}
