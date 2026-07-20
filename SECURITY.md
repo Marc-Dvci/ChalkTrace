@@ -1,26 +1,48 @@
 # Security policy
 
-## Supported version
+## Reporting a vulnerability
 
-The current Build Week release branch is supported. Contest judges should use the exact release tag and hash listed in the submission.
+Please open a private security advisory in the repository. Include the affected version, minimal
+reproduction, impact, and any known mitigation. Do not include real learner data, credentials,
+session tokens, invitation codes, answer keys, or signing keys.
 
-## Reporting
+## Security model
 
-Do not open a public issue for a vulnerability that could expose course data, answer keys, credentials, tenant data, or an artifact-sandbox escape. Use the repository host's private **Security Advisory** feature so the report and remediation discussion remain confidential.
+ChalkTrace's local product provides:
 
-Include the affected release hash, reproduction, impact, and whether the bundled synthetic demo is sufficient to reproduce. Do not include real student or course material.
+- Argon2id password hashing;
+- random sessions and invitations stored only as digests;
+- HTTP-only, SameSite Strict cookies and Secure cookies in production-like modes;
+- organization and course authorization on every protected operation;
+- durable SQLite transactions with foreign keys and parameterized queries;
+- safe, bounded PDF and LMS archive extraction;
+- strict structured parsing of model proposals;
+- separate public candidate and server-only grading records;
+- exact-hash verification before owner-only publication;
+- durable Ed25519 product signatures;
+- same-origin CSP, no-store protected APIs, and an explicit service-worker allowlist; and
+- durable challenge, withdrawal, and audit records.
 
-## Boundaries
+## Deployment boundaries
 
-- Judge mode is synthetic and requires no identity.
-- The browser and generated artifact are untrusted for grading.
-- Course content is untrusted data and has no instruction authority.
-- The committed ProofCard contains only a public key and signature. No release private key is in the repository.
-- Local offline grading is not DRM; a device owner can inspect their own machine.
-- Local-only routing never falls back to cloud. The pinned Gemma adapter disables and discards reasoning traces, and production/release routing verifies the external artifact digest.
-- The MCP surface has no arbitrary file, code-execution, answer-key, raw-history, administration, or publication tool. Its local judge mode is unauthenticated; production exposure requires HTTPS authentication, tenancy and rate limits.
-- Signed transparency checkpoints and `.chalkpack` archives provide tamper evidence, not confidentiality or protection from a compromised signing key.
-- Learning Twin values are uncertain research estimates, never diagnoses, grades, or direct mastery authority.
-- This contest build has not completed child-directed, regulated-domain, FERPA, or institutional certification.
+The Docker Compose profile is for local HTTP use. Production deployments must provide HTTPS,
+backups, secret rotation, database access controls, rate limiting, monitoring, and an incident
+response process. The built-in SQLite layer is not a claim of horizontally scaled or highly
+available storage.
 
-See `docs/threat-model.md` for assets, threats, controls, and residual risks.
+MCP is disabled by default. If enabled outside development it requires a high-entropy token, but
+that token is not a replacement for end-user identity or fine-grained authorization.
+
+The project has not completed FERPA, COPPA, GDPR, institutional accessibility, penetration-test,
+or regulated-domain certification. Do not use real learner records until the relevant legal,
+privacy, retention, consent, and operational reviews are complete.
+
+## Public/private answer boundary
+
+Canonical answer identifiers and private grading rationales may exist only in server-side private
+storage and the private grader process. They must not appear in public API models, browser state,
+ProofCards, audit metadata, logs, cache entries, screenshots, or exported artifacts.
+
+If that boundary may have been crossed, treat it as a security incident: stop publication, revoke
+affected cache entries, rotate exposed material where possible, and preserve only redacted audit
+evidence.

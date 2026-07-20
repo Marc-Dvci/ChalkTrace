@@ -1,32 +1,33 @@
 # ChalkTrace
-> Proof-carrying adaptive learning with challengeable decisions.
+> Source-bound adaptive learning with durable review and challengeable decisions.
 
-ChalkTrace delivers an interactive Engineering Mechanics lesson whose exact sources, verification checks, release identity, grading boundary, and next-step decision are inspectable.
-
-## Signature interaction
-A learner can challenge a consequential claim. ChalkTrace freezes the target, reruns its owning checks, withdraws unsupported state, rebuilds dependent plans, and revokes stale cached projections.
+ChalkTrace imports supported course documents, creates public lesson proposals with server-only
+grading contracts, requires independent educator review, and publishes only through an exact-object
+verification gate.
 
 ## Product surfaces
-- Learn: synchronized simulation, graph, sign table, protected hints, trusted feedback, and adaptive next step.
-- Course map: prerequisite graph with exact cited evidence and license metadata.
-- Build & verify: data-driven publication pipeline and blocked-candidate evidence.
+- Course studio: accounts, organizations, courses, PDF/LMS import, private drafts, educator review,
+  owner publication, proof verification, invitations, and challenge resolution.
+- Learn: synchronized simulation, graph, sign table, staged hints, feedback, and adaptive next step.
+- Course map: prerequisites with cited evidence and source metadata.
+- Build and verify: inspectable verification stages and blocked-candidate evidence.
 - Evidence trace: source-to-decision lineage with ProofCards and challenge controls.
-- Instructor: challenge review queue, coverage, bottlenecks, and source health from live data.
 
 ## Technical foundation
-- Exact-hash, seven-check publication gate
-- 2,048-case executable Mechanics oracle
-- Real public-domain NASA course regions bound into the released lesson
-- `chalktrace ingest`: any course file becomes content-addressed spans and a quarantined candidate
-- Measured gate yield: 30/30 seeded defects blocked, 20/20 clean candidates published, deterministic
-- Trusted Ed25519 ProofCards and session-signed DecisionCards
-- Private-answer boundary across API, browser, logs, artifacts, and receipts
-- Dependency-aware withdrawal and cache revocation
-- Offline-capable React experience backed by FastAPI
+- Durable SQLite product state and Ed25519 signing identity
+- Argon2id authentication, digest-only sessions, roles, and tenant isolation
+- Safe text-bearing PDF, IMSCC, MBZ, ZIP, QTI/XML, HTML, and text extraction
+- Separate public lesson and private grading records
+- Eight-check course publication policy with independent educator review
+- Exact-hash ProofCards and server-side learner grading
+- Durable challenge review and lesson withdrawal
+- Protected API no-store policy and explicit anonymous service-worker allowlist
 - Seven least-authority MCP learning and inspection tools
 
-## Development provenance
-GPT-5.6 Sol in ChatGPT Deep Research planned and researched the product. Codex built and audited the implementation across recorded sessions, including three core build sessions and a final audit session. Human decisions defined the theme, narrowed the strategy to one complete vertical slice, and kept consequential authority in deterministic code.
+## Boundaries
+Scanned PDFs require OCR. SQLite is the local durability target. Model output is a proposal, never
+publication authority. Canonical answers and private rationales must never enter public APIs,
+browser state, ProofCards, logs, or cached artifacts.
 
 ## Product thesis
-Models propose. Evidence publishes. Learners can challenge everything that shapes their path.
+Models propose. Evidence and educators approve. Learners can challenge what shapes their path.
