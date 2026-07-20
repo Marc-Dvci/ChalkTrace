@@ -8,7 +8,7 @@ from chalktrace.generation import OpenAIGateway
 from chalktrace.sample import sample_sources
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTPUT = ROOT / "reports" / "release" / "live-gpt-5.6-trace.json"
+OUTPUT = ROOT / "reports" / "release" / "generated" / "live-gpt-5.6-trace.json"
 
 
 async def capture() -> None:

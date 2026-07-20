@@ -12,8 +12,8 @@ from typing import Any, cast
 ROOT = Path(__file__).resolve().parent.parent
 PYTHON_LOCK = ROOT / "requirements.lock"
 NPM_LOCK = ROOT / "apps" / "web" / "package-lock.json"
-OUTPUT = ROOT / "reports" / "release" / "dependency-license-audit.json"
-SBOM_OUTPUT = ROOT / "reports" / "release" / "sbom.spdx.json"
+OUTPUT = ROOT / "reports" / "release" / "generated" / "dependency-license-audit.json"
+SBOM_OUTPUT = ROOT / "reports" / "release" / "generated" / "sbom.spdx.json"
 FORBIDDEN = ("AGPL", "BUSL", "SSPL", "NONCOMMERCIAL", "UNLICENSED")
 CONDITIONAL_LICENSE_EVIDENCE = {
     ("exceptiongroup", "1.3.1"): ("MIT", "https://pypi.org/pypi/exceptiongroup/json"),

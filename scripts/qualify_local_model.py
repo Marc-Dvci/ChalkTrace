@@ -28,7 +28,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("reports/release/local-model-qualification.json"),
+        default=Path("reports/release/generated/local-model-qualification.json"),
     )
     parser.add_argument(
         "--runtime-version",

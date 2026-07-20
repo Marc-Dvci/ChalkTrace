@@ -1,7 +1,7 @@
 """Recompute the publication-gate yield over the committed candidate corpus.
 
-Writes the deterministic report to reports/release/gate-yield.json and the
-judge-facing figure to docs/figures/gate-yield.svg. Run from the repo root:
+Writes the deterministic report and verification figure to the gitignored
+reports/release/generated/ directory. Run from the repo root:
 
     uv run python scripts/gate_yield_eval.py
 """
@@ -18,8 +18,8 @@ sys.path.insert(0, str(ROOT))
 from chalktrace.evals.gate_yield import GateYieldReport, evaluate_corpus  # noqa: E402
 
 CORPUS = ROOT / "sample_course" / "evaluation" / "candidate-corpus.json"
-REPORT = ROOT / "reports" / "release" / "gate-yield.json"
-FIGURE = ROOT / "docs" / "figures" / "gate-yield.svg"
+REPORT = ROOT / "reports" / "release" / "generated" / "gate-yield.json"
+FIGURE = ROOT / "reports" / "release" / "generated" / "gate-yield.svg"
 
 CLASS_LABELS = {
     "none": "Clean candidates",
